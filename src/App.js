@@ -1,17 +1,21 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
-import FirstComponent from './firstComponent';
-import LoginComponent from './logInComponent';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
-import HomeComponent from './home';
-import BookSavedComponent from './bookSavedComponent';
-import ReadBookComponent from './readbookcomponent';
-import BuyComponent from "./buyComponent";
-import VisaPaymentComponent from "./VisaPaymentComponent";
-import MasterCardPaymentComponent from "./MasterCardPaymentComponent";
-import VodafonePaymentComponent from "./VodafonePaymentComponent";
-import './App.css';
 
+// Updated imports with new paths (assuming the refactored structure)
+import FirstComponent from './pages/Auth/RegisterPage';  // Was './firstComponent'
+import LoginComponent from './pages/Auth/LoginPage';     // Was './logInComponent'
+import HomeComponent from './pages/Home/HomePage';       // Was './home'
+import BookSavedComponent from './pages/Books/SavedBooksPage';  // Was './bookSavedComponent'
+import ReadBookComponent from './pages/Books/ReadBookPage';     // Was './readbookcomponent'
+import BuyPage from './payments/BuyPage';
+import VisaPaymentPage from './payments/VisaPaymentPage';
+import MasterCardPaymentPage from './payments/MasterCardPaymentPage';
+import VodafonePaymentPage from './payments/VodafonePaymentPage';     // Was './VodafonePaymentComponent'
+
+import './styles/app.css';  // Updated if you moved App.css to styles/
+
+// Rest of your App.js remains the same...
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -28,10 +32,10 @@ function AnimatedRoutes() {
           <Route path="/home" element={<HomeComponent />} />
           <Route path="/booksaved" element={<BookSavedComponent />} />
           <Route path="/readbook" element={<ReadBookComponent />} />
-          <Route path="/buy" element={<BuyComponent />} />
-          <Route path="/visa-payment" element={<VisaPaymentComponent />} />
-          <Route path="/mastercard-payment" element={<MasterCardPaymentComponent />} />
-          <Route path="/vodafone-payment" element={<VodafonePaymentComponent />} />
+          <Route path="/buy" element={<BuyPage />} />
+          <Route path="/visa-payment" element={<VisaPaymentPage />} />
+          <Route path="/mastercard-payment" element={<MasterCardPaymentPage />} />
+          <Route path="/vodafone-payment" element={<VodafonePaymentPage />} />
         </Routes>
       </CSSTransition>
     </TransitionGroup>

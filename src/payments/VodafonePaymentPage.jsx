@@ -1,21 +1,20 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import './MasterCardPaymentComponent.css';
+import './vodafone-payment-page.css';
 
-export default function MasterCardPaymentComponent() {
+export default function VodafonePaymentComponent() {
   const location = useLocation();
   const navigate = useNavigate(); // For navigation after submission
   const { book } = location.state; // Get book details
 
-  const [cardNumber, setCardNumber] = useState("");
-  const [expiryDate, setExpiryDate] = useState("");
-  const [cvv, setCvv] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [amount, setAmount] = useState("");
   const [isFormValid, setIsFormValid] = useState(false); // Form validation
   const [showDialog, setShowDialog] = useState(false); // Dialog state
 
   // Validate form fields
   const checkFormValidity = () => {
-    if (cardNumber && expiryDate && cvv) {
+    if (phoneNumber && amount) {
       setIsFormValid(true);
     } else {
       setIsFormValid(false);
@@ -24,9 +23,8 @@ export default function MasterCardPaymentComponent() {
 
   // Handle form submission
   const handleSubmit = () => {
-    console.log(`Paying for ${book.name} using MasterCard: ${cardNumber}`);
-    console.log("Expiry Date:", expiryDate);
-    console.log("CVV:", cvv);
+    console.log(`Paying for ${book.name} via Vodafone Cash: ${phoneNumber}`);
+    console.log("Amount:", amount);
     setShowDialog(true); // Show dialog on submit
   };
 
@@ -39,50 +37,36 @@ export default function MasterCardPaymentComponent() {
   return (
     <div className="payment-container">
       <div className="payment-card">
-        <h1 className="payment-title">MasterCard Payment for: {book.name}</h1>
+        <h1 className="payment-title">Vodafone Cash Payment for: {book.name}</h1>
         <p className="payment-price">Price: ${book.price}</p>
 
         <div className="payment-form">
-          <h3>Enter MasterCard Card Details</h3>
+          <h3>Enter Vodafone Cash Details</h3>
 
           <label>
-            <span>Card Number:</span>
+            <span>Phone Number:</span>
             <input
               type="text"
-              value={cardNumber}
+              value={phoneNumber}
               onChange={(e) => {
-                setCardNumber(e.target.value);
+                setPhoneNumber(e.target.value);
                 checkFormValidity();
               }}
-              placeholder="Enter card number"
+              placeholder="Enter your Vodafone Cash number"
               className="input-field"
             />
           </label>
 
           <label>
-            <span>Expiry Date:</span>
+            <span>Amount:</span>
             <input
               type="text"
-              value={expiryDate}
+              value={amount}
               onChange={(e) => {
-                setExpiryDate(e.target.value);
+                setAmount(e.target.value);
                 checkFormValidity();
               }}
-              placeholder="MM/YY"
-              className="input-field"
-            />
-          </label>
-
-          <label>
-            <span>CVV:</span>
-            <input
-              type="text"
-              value={cvv}
-              onChange={(e) => {
-                setCvv(e.target.value);
-                checkFormValidity();
-              }}
-              placeholder="CVV"
+              placeholder="Amount to pay"
               className="input-field"
             />
           </label>

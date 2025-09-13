@@ -1,19 +1,19 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import './VisaPaymentComponent.css';
+import './mastercard-payment-page.css';
 
-export default function VisaPaymentComponent() {
+export default function MasterCardPaymentComponent() {
   const location = useLocation();
-  const navigate = useNavigate(); // For navigation after form submission
+  const navigate = useNavigate(); // For navigation after submission
   const { book } = location.state; // Get book details
 
   const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [cvv, setCvv] = useState("");
-  const [isFormValid, setIsFormValid] = useState(false);
-  const [showDialog, setShowDialog] = useState(false); // State for dialog
+  const [isFormValid, setIsFormValid] = useState(false); // Form validation
+  const [showDialog, setShowDialog] = useState(false); // Dialog state
 
-  // Check form validity on every input change
+  // Validate form fields
   const checkFormValidity = () => {
     if (cardNumber && expiryDate && cvv) {
       setIsFormValid(true);
@@ -22,15 +22,15 @@ export default function VisaPaymentComponent() {
     }
   };
 
-  // Handle submit and show dialog
+  // Handle form submission
   const handleSubmit = () => {
-    console.log(`Paying for ${book.name} using Visa card: ${cardNumber}`);
+    console.log(`Paying for ${book.name} using MasterCard: ${cardNumber}`);
     console.log("Expiry Date:", expiryDate);
     console.log("CVV:", cvv);
-    setShowDialog(true); // Show dialog message
+    setShowDialog(true); // Show dialog on submit
   };
 
-  // Navigate to the home page after closing the dialog
+  // Close dialog and navigate to home
   const handleDialogClose = () => {
     setShowDialog(false);
     navigate("/home"); // Redirect to home page
@@ -39,11 +39,11 @@ export default function VisaPaymentComponent() {
   return (
     <div className="payment-container">
       <div className="payment-card">
-        <h1 className="payment-title">Visa Payment for: {book.name}</h1>
+        <h1 className="payment-title">MasterCard Payment for: {book.name}</h1>
         <p className="payment-price">Price: ${book.price}</p>
 
         <div className="payment-form">
-          <h3>Enter Visa Card Details</h3>
+          <h3>Enter MasterCard Card Details</h3>
 
           <label>
             <span>Card Number:</span>
@@ -90,7 +90,7 @@ export default function VisaPaymentComponent() {
           <button
             className="submit-btn"
             onClick={handleSubmit}
-            disabled={!isFormValid} // Disable button if form is invalid
+            disabled={!isFormValid} // Disable if form is invalid
           >
             Submit Payment
           </button>
@@ -112,3 +112,4 @@ export default function VisaPaymentComponent() {
     </div>
   );
 }
+

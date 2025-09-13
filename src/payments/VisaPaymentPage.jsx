@@ -1,34 +1,36 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import './VodafonePaymentComponent.css';
+import './visa-payment-page.css';
 
-export default function VodafonePaymentComponent() {
+export default function VisaPaymentPage() {
   const location = useLocation();
-  const navigate = useNavigate(); // For navigation after submission
+  const navigate = useNavigate(); // For navigation after form submission
   const { book } = location.state; // Get book details
 
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [amount, setAmount] = useState("");
-  const [isFormValid, setIsFormValid] = useState(false); // Form validation
-  const [showDialog, setShowDialog] = useState(false); // Dialog state
+  const [cardNumber, setCardNumber] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
+  const [cvv, setCvv] = useState("");
+  const [isFormValid, setIsFormValid] = useState(false);
+  const [showDialog, setShowDialog] = useState(false); // State for dialog
 
-  // Validate form fields
+  // Check form validity on every input change
   const checkFormValidity = () => {
-    if (phoneNumber && amount) {
+    if (cardNumber && expiryDate && cvv) {
       setIsFormValid(true);
     } else {
       setIsFormValid(false);
     }
   };
 
-  // Handle form submission
+  // Handle submit and show dialog
   const handleSubmit = () => {
-    console.log(`Paying for ${book.name} via Vodafone Cash: ${phoneNumber}`);
-    console.log("Amount:", amount);
-    setShowDialog(true); // Show dialog on submit
+    console.log(`Paying for ${book.name} using Visa card: ${cardNumber}`);
+    console.log("Expiry Date:", expiryDate);
+    console.log("CVV:", cvv);
+    setShowDialog(true); // Show dialog message
   };
 
-  // Close dialog and navigate to home
+  // Navigate to the home page after closing the dialog
   const handleDialogClose = () => {
     setShowDialog(false);
     navigate("/home"); // Redirect to home page
@@ -37,36 +39,50 @@ export default function VodafonePaymentComponent() {
   return (
     <div className="payment-container">
       <div className="payment-card">
-        <h1 className="payment-title">Vodafone Cash Payment for: {book.name}</h1>
+        <h1 className="payment-title">Visa Payment for: {book.name}</h1>
         <p className="payment-price">Price: ${book.price}</p>
 
         <div className="payment-form">
-          <h3>Enter Vodafone Cash Details</h3>
+          <h3>Enter Visa Card Details</h3>
 
           <label>
-            <span>Phone Number:</span>
+            <span>Card Number:</span>
             <input
               type="text"
-              value={phoneNumber}
+              value={cardNumber}
               onChange={(e) => {
-                setPhoneNumber(e.target.value);
+                setCardNumber(e.target.value);
                 checkFormValidity();
               }}
-              placeholder="Enter your Vodafone Cash number"
+              placeholder="Enter card number"
               className="input-field"
             />
           </label>
 
           <label>
-            <span>Amount:</span>
+            <span>Expiry Date:</span>
             <input
               type="text"
-              value={amount}
+              value={expiryDate}
               onChange={(e) => {
-                setAmount(e.target.value);
+                setExpiryDate(e.target.value);
                 checkFormValidity();
               }}
-              placeholder="Amount to pay"
+              placeholder="MM/YY"
+              className="input-field"
+            />
+          </label>
+
+          <label>
+            <span>CVV:</span>
+            <input
+              type="text"
+              value={cvv}
+              onChange={(e) => {
+                setCvv(e.target.value);
+                checkFormValidity();
+              }}
+              placeholder="CVV"
               className="input-field"
             />
           </label>
@@ -74,7 +90,7 @@ export default function VodafonePaymentComponent() {
           <button
             className="submit-btn"
             onClick={handleSubmit}
-            disabled={!isFormValid} // Disable if form is invalid
+            disabled={!isFormValid} // Disable button if form is invalid
           >
             Submit Payment
           </button>

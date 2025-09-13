@@ -1,8 +1,8 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import './buyComponent.css'
+import './buy-page.css';  // Updated import
 
-export default function BuyComponent() {
+export default function BuyPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const { book } = location.state; 
