@@ -4,15 +4,14 @@ import { FaHeart, FaExclamationCircle } from "react-icons/fa";
 import "./homeStyle.css";
 import { booksData } from "../../constants/booksData";
 
-
 export default function HomeComponent() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [selectedTypeDropdown, setSelectedTypeDropdown] = useState("");
   const [filteredBooks, setFilteredBooks] = useState(booksData);
-  const [savedBooks, setSavedBooks] = useState([]); 
-  const [reportedBooks, setReportedBooks] = useState([]); 
-  const [reportDialogOpen, setReportDialogOpen] = useState(false); 
+  const [savedBooks, setSavedBooks] = useState([]);
+  const [reportedBooks, setReportedBooks] = useState([]);
+  const [reportDialogOpen, setReportDialogOpen] = useState(false);
   const [reportReasons, setReportReasons] = useState({
     religious: false,
     political: false,
@@ -22,7 +21,7 @@ export default function HomeComponent() {
     pornographic: false,
   });
   const [selectedBook, setSelectedBook] = useState(null);
-  const [reportSubmitted, setReportSubmitted] = useState(false); 
+  const [reportSubmitted, setReportSubmitted] = useState(false);
   const navigate = useNavigate();
 
   const handleSearch = (e) => {
@@ -77,7 +76,7 @@ export default function HomeComponent() {
 
   const handleReportBook = (book) => {
     setSelectedBook(book);
-    setReportDialogOpen(true); 
+    setReportDialogOpen(true);
   };
 
   const handleReportReasonChange = (e) => {
@@ -99,9 +98,9 @@ export default function HomeComponent() {
 
     setReportedBooks([...reportedBooks, selectedBook.id]);
     setReportSubmitted(true);
-    setReportDialogOpen(false); 
+    setReportDialogOpen(false);
     setTimeout(() => {
-      setReportSubmitted(false); 
+      setReportSubmitted(false);
     }, 3000);
   };
 
@@ -121,22 +120,12 @@ export default function HomeComponent() {
     navigate("/booksaved", { state: { savedBooks } });
   };
 
-  return (
-    <div style={{ position: "absolute", top: "0%" , overflowX: "hidden"}}>
-      <div
-        style={{ background: "#f9f9f9", minHeight: "100vh", padding: "20px" }}
-      >
-        <div style={{ display: "flex", maxWidth: "1200px", margin: "0 auto" }}>
-          <div
-            style={{
-              width: "200px",
-              padding: "10px",
-              borderRight: "1px solid #ccc",
-              position: "fixed",
-              height: "100vh",
-              background: "#fff",
-            }}
-          >
+return (
+    <div className="home-page-container">
+      <div className="home-content-wrapper">
+        <div className="home-main-layout">
+          {/* Sidebar */}
+          <div className="sidebar">
             <h2>Filter by Type</h2>
             <div className="checkbox-container">
               <input
@@ -146,7 +135,6 @@ export default function HomeComponent() {
               />
               <label>Economics</label>
             </div>
-            <br />
             <div className="checkbox-container">
               <input
                 type="checkbox"
@@ -155,7 +143,6 @@ export default function HomeComponent() {
               />
               <label>Policy</label>
             </div>
-            <br />
             <div className="checkbox-container">
               <input
                 type="checkbox"
@@ -164,75 +151,51 @@ export default function HomeComponent() {
               />
               <label>Religions</label>
             </div>
-            <br />
           </div>
 
-          <div style={{ padding: "10px", flex: 1, marginLeft: "260px" }}>
+          {/* Main content area */}
+          <div className="main-content-area">
             <h1>Book Search</h1>
-            <input
-              type="text"
-              placeholder="Search for a book by name..."
-              value={searchTerm}
-              onChange={handleSearch}
-            />
-            <select
-              value={selectedTypeDropdown}
-              onChange={handleTypeDropdownChange}
-              className="custom-select"
-              style={{ marginLeft: "10px" }}
-            >
-              <option value="">All Types</option>
-              <option value="economics">Economics</option>
-              <option value="policy">Policy</option>
-              <option value="religions">Religions</option>
-            </select>
+            <div className="search-container">
+              <input
+                type="text"
+                placeholder="Search for a book by name..."
+                value={searchTerm}
+                onChange={handleSearch}
+                className="search-input"
+              />
+              <select
+                value={selectedTypeDropdown}
+                onChange={handleTypeDropdownChange}
+                className="custom-select"
+              >
+                <option value="">All Types</option>
+                <option value="economics">Economics</option>
+                <option value="policy">Policy</option>
+                <option value="religions">Religions</option>
+              </select>
+            </div>
 
-            <div style={{ marginTop: "3%", display: "flex", flexWrap: "wrap" }}>
+            <div className="books-grid">
               {filteredBooks.length > 0 ? (
                 filteredBooks.map((book) => (
-                  <div
-                    key={book.id}
-                    style={{
-                      width: "25%",
-                      margin: "10px",
-                      textAlign: "center",
-                      background: "#fff",
-                      padding: "10px",
-                      borderRadius: "8px",
-                      boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
-                      position: "relative",
-                    }}
-                  >
+                  <div key={book.id} className="book-item">
                     <img
                       src={book.img}
                       alt={book.name}
-                      style={{ width: "100px", height: "150px" }}
+                      className="book-image"
                       onClick={() => handleBookClick(book)}
                     />
-                    <p>{book.name}</p>
+                    <p className="book-name">{book.name}</p>
                     {book.price > 0 ? (
-                      <p style={{ color: "red" }}>Not Free - ${book.price}</p>
+                      <p className="book-price not-free">Not Free - ${book.price}</p>
                     ) : (
-                      <p>Free</p>
+                      <p className="book-price free">Free</p>
                     )}
 
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        marginTop: "10px",
-                      }}
-                    >
+                    <div className="book-actions">
                       <FaHeart
-                        style={{
-                          color: savedBooks.some((b) => b.id === book.id)
-                            ? "gray"
-                            : "red",
-                          cursor: savedBooks.some((b) => b.id === book.id)
-                            ? "not-allowed"
-                            : "pointer",
-                          marginRight: "10px",
-                        }}
+                        className={`save-icon ${savedBooks.some((b) => b.id === book.id) ? 'saved' : ''}`}
                         onClick={() =>
                           savedBooks.some((b) => b.id === book.id)
                             ? null
@@ -240,145 +203,102 @@ export default function HomeComponent() {
                         }
                       />
                       <FaExclamationCircle
-                        style={{
-                          color: reportedBooks.includes(book.id)
-                            ? "gray"
-                            : "black",
-                          cursor: reportedBooks.includes(book.id)
-                            ? "not-allowed"
-                            : "pointer",
-                        }}
+                        className={`report-icon ${reportedBooks.includes(book.id) ? 'reported' : ''}`}
                         onClick={() => handleReportBook(book)}
                       />
                     </div>
                   </div>
                 ))
               ) : (
-                <p>No books found.</p>
+                <p className="no-books-message">No books found.</p>
               )}
             </div>
 
-            <div style={{ marginTop: "20px" }}>
-              <button onClick={handleViewSavedBooks}>View Saved Books</button>
+            <div className="view-saved-books-container">
+              <button className="view-saved-books-btn" onClick={handleViewSavedBooks}>
+                View Saved Books
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {reportDialogOpen && (
-          <div
-            style={{
-              position: "fixed",
-              top: "0",
-              left: "0",
-              right: "0",
-              bottom: "0",
-              background: "rgba(0, 0, 0, 0.7)",
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-            }}
-          >
-            <div
-              style={{
-                background: "#fff",
-                padding: "20px",
-                borderRadius: "8px",
-                boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.1)",
-                maxWidth: "400px",
-                width: "100%",
-              }}
-            >
-              <h3>Report Book</h3>
-              <p>Reason for Reporting "{selectedBook?.name}"</p>
+      {/* Report Dialog */}
+      {reportDialogOpen && (
+        <div className="report-dialog-overlay">
+          <div className="report-dialog">
+            <h3>Report Book</h3>
+            <p>Reason for Reporting "{selectedBook?.name}"</p>
 
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+            <div className="report-reason">
               <label>Contains religious incitement</label>
-                <input
-                  type="checkbox"
-                  name="religious"
-                  checked={reportReasons.religious}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+              <input
+                type="checkbox"
+                name="religious"
+                checked={reportReasons.religious}
+                onChange={handleReportReasonChange}
+              />
+            </div>
+            <div className="report-reason">
               <label>Contains political incitement</label>
-                <input
-                  type="checkbox"
-                  name="political"
-                  checked={reportReasons.political}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+              <input
+                type="checkbox"
+                name="political"
+                checked={reportReasons.political}
+                onChange={handleReportReasonChange}
+              />
+            </div>
+            <div className="report-reason">
               <label>Contains violence</label>
-                <input
-                  type="checkbox"
-                  name="violence"
-                  checked={reportReasons.violence}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+              <input
+                type="checkbox"
+                name="violence"
+                checked={reportReasons.violence}
+                onChange={handleReportReasonChange}
+              />
+            </div>
+            <div className="report-reason">
               <label>Contains foul language</label>
-                <input
-                  type="checkbox"
-                  name="foulLanguage"
-                  checked={reportReasons.foulLanguage}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+              <input
+                type="checkbox"
+                name="foulLanguage"
+                checked={reportReasons.foulLanguage}
+                onChange={handleReportReasonChange}
+              />
+            </div>
+            <div className="report-reason">
               <label>Contains insulting words</label>
-                <input
-                  type="checkbox"
-                  name="insulting"
-                  checked={reportReasons.insulting}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
-              <div style={{ marginBottom: "10px", display: "flex", justifyContent: "space-around" }}>
+              <input
+                type="checkbox"
+                name="insulting"
+                checked={reportReasons.insulting}
+                onChange={handleReportReasonChange}
+              />
+            </div>
+            <div className="report-reason">
               <label>Contains pornographic words</label>
-                <input
-                  type="checkbox"
-                  name="pornographic"
-                  checked={reportReasons.pornographic}
-                  onChange={handleReportReasonChange}
-                  style={{width: "50px"}}
-                />
-              </div>
+              <input
+                type="checkbox"
+                name="pornographic"
+                checked={reportReasons.pornographic}
+                onChange={handleReportReasonChange}
+              />
+            </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <button onClick={handleExitReportDialog}>Cancel</button>
-                <button onClick={handleReportSubmit}>Submit</button>
-              </div>
+            <div className="report-dialog-actions">
+              <button className="cancel-btn" onClick={handleExitReportDialog}>Cancel</button>
+              <button className="submit-btn" onClick={handleReportSubmit}>Submit</button>
             </div>
           </div>
-        )}
-        
+        </div>
+      )}
 
-        {reportSubmitted && (
-          <div
-            style={{
-              position: "fixed",
-              bottom: "20px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              padding: "10px 20px",
-              background: "#28a745",
-              color: "#fff",
-              borderRadius: "5px",
-              boxShadow: "0px 4px 8px rgba(0, 0, 0, 0.2)",
-            }}
-          >
-            Your report has been submitted successfully!
-          </div>
-        )}
-      </div>
+      {/* Report Submitted Notification */}
+      {reportSubmitted && (
+        <div className="report-submitted-notification">
+          Your report has been submitted successfully!
+        </div>
+      )}
     </div>
   );
 }

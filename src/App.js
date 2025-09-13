@@ -1,21 +1,23 @@
+// App.js
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import Navbar from './components/navbar/Navbar';
+import Footer from './components/footer/Footer';
 
-// Updated imports with new paths (assuming the refactored structure)
-import FirstComponent from './pages/Auth/RegisterPage';  // Was './firstComponent'
-import LoginComponent from './pages/Auth/LoginPage';     // Was './logInComponent'
-import HomeComponent from './pages/Home/HomePage';       // Was './home'
-import BookSavedComponent from './pages/Books/SavedBooksPage';  // Was './bookSavedComponent'
-import ReadBookComponent from './pages/Books/ReadBookPage';     // Was './readbookcomponent'
+// Updated imports with new paths
+import FirstComponent from './pages/Auth/RegisterPage'; 
+import LoginComponent from './pages/Auth/LoginPage'; 
+import HomeComponent from './pages/Home/HomePage'; 
+import BookSavedComponent from './pages/Books/SavedBooksPage'; 
+import ReadBookComponent from './pages/Books/ReadBookPage'; 
 import BuyPage from './payments/BuyPage';
 import VisaPaymentPage from './payments/VisaPaymentPage';
 import MasterCardPaymentPage from './payments/MasterCardPaymentPage';
-import VodafonePaymentPage from './payments/VodafonePaymentPage';     // Was './VodafonePaymentComponent'
+import VodafonePaymentPage from './payments/VodafonePaymentPage';
 
-import './styles/app.css';  // Updated if you moved App.css to styles/
+import './styles/app.css';
 
-// Rest of your App.js remains the same...
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -42,12 +44,32 @@ function AnimatedRoutes() {
   );
 }
 
+function Layout() {
+  const location = useLocation();
+  
+  const noNavbarFooterPaths = ['/login', '/']; 
+  const shouldShowNavbarFooter = !noNavbarFooterPaths.includes(location.pathname);
+
+  console.log("Current path:", location.pathname);
+  console.log("Should show navbar/footer:", shouldShowNavbarFooter);
+
+  return (
+    // Remove inline styles from the app-container
+    <div className="app-container">
+      {shouldShowNavbarFooter && <Navbar />}
+      {/* Remove inline styles from the content-wrap */}
+      <div className="content-wrap"> 
+        <AnimatedRoutes />
+      </div>
+      {shouldShowNavbarFooter && <Footer />}
+    </div>
+  );
+}
+
 function App() {
   return (
     <Router>
-      <div className="App">
-        <AnimatedRoutes />
-      </div>
+      <Layout />
     </Router>
   );
 }
