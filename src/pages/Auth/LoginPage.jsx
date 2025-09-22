@@ -19,6 +19,10 @@ export default function LoginComponent() {
       }
   };
 
+  const handleForgotPassword = () => {
+    navigate('/forgot-password');
+  };
+
   return (
     <div className="login-container">
       <h1>Login</h1>
@@ -49,6 +53,10 @@ export default function LoginComponent() {
 
         <button type="submit">Log In</button>
       </form>
+      
+      <div className="forgot-password">
+        <span onClick={handleForgotPassword}>Forgot Password?</span>
+      </div>
     </div>
   );
 }

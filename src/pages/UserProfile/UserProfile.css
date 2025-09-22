@@ -1,0 +1,223 @@
+/* User Profile Page Styles */
+.user-profile-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.user-profile-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.profile-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-details h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.profile-email {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.profile-bio {
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.profile-join-date {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.profile-actions {
+  flex-shrink: 0;
+}
+
+.books-section h2 {
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.stats-summary {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  min-width: 100px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #4a6bdf;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.books-table-container {
+  overflow-x: auto;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.books-table th, .books-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.books-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.books-table tr {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.books-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.book-title {
+  font-weight: 600;
+  color: #4a6bdf;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-badge.published {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.draft {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.no-books-message {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.btn-primary {
+  background-color: #4a6bdf;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #3a5bc9;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  font-size: 18px;
+  color: #4a6bdf;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .stats-summary {
+    width: 100%;
+    justify-content: space-around;
+  }
+  
+  .books-table-container {
+    font-size: 14px;
+  }
+  
+  .books-table th, .books-table td {
+    padding: 8px 10px;
+  }
+}

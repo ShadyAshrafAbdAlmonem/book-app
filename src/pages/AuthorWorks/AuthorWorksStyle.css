@@ -1,0 +1,154 @@
+/* Author Works Page Styles */
+.author-works-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.author-works-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.author-header {
+  margin-bottom: 30px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #4a6bdf;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+.author-info {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.author-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.author-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-details h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.author-bio {
+  color: #555;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.author-join-date {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.books-section h2 {
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.books-table-container {
+  overflow-x: auto;
+}
+
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.books-table th, .books-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.books-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.books-table tr {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.books-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.book-title {
+  font-weight: 600;
+}
+
+.book-link {
+  color: #4a6bdf;
+  text-decoration: none;
+}
+
+.book-link:hover {
+  text-decoration: underline;
+}
+
+.no-books-message {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  font-size: 18px;
+  color: #4a6bdf;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .author-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .books-table-container {
+    font-size: 14px;
+  }
+  
+  .books-table th, .books-table td {
+    padding: 8px 10px;
+  }
+}
