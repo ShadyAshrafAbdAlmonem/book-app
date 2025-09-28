@@ -57,6 +57,12 @@ import OTPVerification from './pages/Auth/OTPVerification/OTPVerification';
 
 import ResetPassword from './pages/Auth/ResetPassword/ResetPassword';
 
+import DashboardAssistants  from './assistants/dashbaords/DashboardAssistants';
+
+import Requests  from './assistants/Request/Requests';
+
+import BookDetailBeforeAdventure  from './assistants/DetailBook/BookDetailBeforeAdventure';
+
 
 import "./styles/app.css";
 
@@ -90,6 +96,10 @@ function AnimatedRoutes() {
           <Route path="/forgot-password" element={<ForgetPassword />} />
           <Route path="/verify-otp" element={<OTPVerification />} />
           <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/Dashboard-assistants" element={<DashboardAssistants />} />
+          <Route path="/Requests" element={<Requests />} />
+          <Route path="/bookDetail/:id" element={<BookDetailBeforeAdventure />} />
+          
         </Routes>
       </CSSTransition>
     </TransitionGroup>
