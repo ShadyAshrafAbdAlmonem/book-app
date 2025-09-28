@@ -1,0 +1,78 @@
+/* admin/dashboardAdmin.css */
+.admin-dashboard {
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.dashboard-title {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+  color: #34495e;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #3498db;
+  margin: 0;
+}
+
+/* Add different colors for different types of stats */
+.stat-card:nth-child(1) .stat-number { color: #3498db; } /* Accounts */
+.stat-card:nth-child(2) .stat-number { color: #9b59b6; } /* Visitors */
+.stat-card:nth-child(3) .stat-number { color: #1abc9c; } /* Authors */
+.stat-card:nth-child(4) .stat-number { color: #2ecc71; } /* Books Sold */
+.stat-card:nth-child(5) .stat-number { color: #e74c3c; } /* Books Not Sold */
+.stat-card:nth-child(6) .stat-number { color: #f39c12; } /* Best-selling */
+.stat-card:nth-child(7) .stat-number { color: #d35400; } /* Least-selling */
+.stat-card:nth-child(8) .stat-number { color: #16a085; } /* Assistants */
+.stat-card:nth-child(9) .stat-number { color: #27ae60; } /* Books Accepted */
+.stat-card:nth-child(10) .stat-number { color: #c0392b; } /* Books Rejected */
+
+/* Media query for responsive design */
+@media (max-width: 768px) {
+  .stats-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}

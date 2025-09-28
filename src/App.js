@@ -63,6 +63,20 @@ import Requests  from './assistants/Request/Requests';
 
 import BookDetailBeforeAdventure  from './assistants/DetailBook/BookDetailBeforeAdventure';
 
+import DashboardAdmin from './admin/dashboardAdmin/dashboardAdmin';
+
+import CreateAccount  from './admin/createAccount/CreateAccount';
+
+import ManageAssistants from './admin/ManageAssistants/ManageAssistants';
+
+import ManageAcceptedBooks from './admin/acceptedBooks/ManageAcceptedBooks';
+
+import ManageRejectedBooks from './admin/rejectedBooks/ManageRejectedBooks';
+
+import ManageUsers from './admin/ManageUsers/ManageUsers';
+
+import ManageAuthors from './admin/ManageAuthors/ManageAuthors';
+
 
 import "./styles/app.css";
 
@@ -99,7 +113,14 @@ function AnimatedRoutes() {
           <Route path="/Dashboard-assistants" element={<DashboardAssistants />} />
           <Route path="/Requests" element={<Requests />} />
           <Route path="/bookDetail/:id" element={<BookDetailBeforeAdventure />} />
-          
+          <Route path="/admin-dashboard" element={<DashboardAdmin />} />
+          <Route path="/admin-create-account" element={<CreateAccount />} />
+          <Route path="/admin-manage-assistants" element={<ManageAssistants />} />
+          <Route path="/admin-manage-books" element={<ManageAcceptedBooks />} />
+          <Route path="/admin-manage-rejected-books" element={<ManageRejectedBooks />} />
+          <Route path="/admin-manage-users" element={<ManageUsers />} />
+          <Route path="/admin-manage-authors" element={<ManageAuthors />} />
+
         </Routes>
       </CSSTransition>
     </TransitionGroup>

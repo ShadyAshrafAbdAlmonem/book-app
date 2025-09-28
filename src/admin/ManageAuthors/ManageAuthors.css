@@ -1,0 +1,259 @@
+/* admin/ManageAuthors.css */
+.manage-authors-page {
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.manage-authors-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-title {
+  color: #2c3e50;
+  margin: 0;
+  font-size: 2rem;
+}
+
+.back-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #2980b9;
+}
+
+.no-authors {
+  text-align: center;
+  padding: 40px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  color: #7f8c8d;
+}
+
+.authors-table-container {
+  overflow-x: auto;
+}
+
+.authors-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.authors-table th,
+.authors-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.authors-table th {
+  background-color: #f8f9fa;
+  color: #34495e;
+  font-weight: 600;
+}
+
+.author-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.author-row:hover {
+  background-color: #f8f9fa;
+}
+
+.author-row.stopped {
+  background-color: #fdf2f2;
+}
+
+.author-row.expanded {
+  background-color: #f0f7ff;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.author-join-date {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.stopped {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.stop-btn {
+  background-color: #f39c12;
+  color: white;
+}
+
+.stop-btn:hover {
+  background-color: #e67e22;
+}
+
+.activate-btn {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.activate-btn:hover {
+  background-color: #27ae60;
+}
+
+.remove-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+.author-details-row {
+  background-color: #f0f7ff;
+}
+
+.author-details {
+  padding: 20px;
+}
+
+.details-section h3 {
+  color: #34495e;
+  margin-top: 0;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.books-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.book-title {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.book-likes {
+  display: flex;
+  align-items: center;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.book-likes::before {
+  content: '♥';
+  margin-right: 5px;
+}
+
+.no-data {
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+/* Media query for responsive design */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  
+  .authors-table {
+    font-size: 0.9rem;
+  }
+  
+  .authors-table th,
+  .authors-table td {
+    padding: 8px 10px;
+  }
+  
+  .actions-cell {
+    flex-direction: column;
+  }
+  
+  .books-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .authors-table-container {
+    overflow-x: scroll;
+  }
+  
+  .authors-table {
+    min-width: 600px;
+  }
+}
