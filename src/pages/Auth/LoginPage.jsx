@@ -1,61 +1,100 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './logInComponentStyle.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Formik, Form, Field, ErrorMessage } from "formik";
+import * as Yup from "yup";
+import axios from "axios";
+import "./logInComponentStyle.css";
 
 export default function LoginComponent() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const navigate = useNavigate();
+  const [formData, setFormData] = useState(null); 
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (email && password) {
-        console.log('Logging in with:', email, password);
-        alert(`Logged in with email: ${email}`);
-        
-        navigate('/home');
-      } else {
-        alert('Please fill in both email and password');
-      }
-  };
+  useEffect(() => {
+    const token = localStorage.getItem("authToken");
+    if (token) {
+      navigate("/home");
+    }
+  }, [navigate]);
 
-  const handleForgotPassword = () => {
-    navigate('/forgot-password');
-  };
+  useEffect(() => {
+    if (formData) {
+      const postData = async () => {
+        try {
+          setLoading(true);
+          const response = await axios.post(
+            "https://jsonplaceholder.typicode.com/posts",
+            formData
+          );
+          console.log("Login success:", response.data);
+
+          localStorage.setItem("authToken", "fake-jwt-token");
+          navigate("/home");
+        } catch (error) {
+          console.error("Login failed:", error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      postData();
+    }
+  }, [formData, navigate]);
+
+  const validationSchema = Yup.object({
+    email: Yup.string()
+      .email("Invalid email format")
+      .required("Email is required"),
+    password: Yup.string()
+      .min(6, "Password must be at least 6 characters")
+      .required("Password is required"),
+  });
 
   return (
     <div className="login-container">
       <h1>Login</h1>
-      <form onSubmit={handleLogin}>
-        <div>
-          <label htmlFor="email">Email:</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
 
-        <div>
-          <label htmlFor="password">Password:</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+      <Formik
+        initialValues={{ email: "", password: "" }}
+        validationSchema={validationSchema}
+        onSubmit={(values, { setSubmitting }) => {
+          setFormData(values);
+          setSubmitting(false);
+        }}
+      >
+        {({ isSubmitting }) => (
+          <Form>
+            <div className="input-container">
+              <label htmlFor="email">Email:</label>
+              <Field type="email" id="email" name="email" />
+              <ErrorMessage
+                name="email"
+                component="div"
+                className="error-message"
+              />
+            </div>
 
-        <button type="submit">Log In</button>
-      </form>
-      
+            <div className="input-container">
+              <label htmlFor="password">Password:</label>
+              <Field type="password" id="password" name="password" />
+              <ErrorMessage
+                name="password"
+                component="div"
+                className="error-message"
+              />
+            </div>
+
+            <button type="submit" disabled={isSubmitting || loading}>
+              {loading ? "Logging in..." : "Log In"}
+            </button>
+          </Form>
+        )}
+      </Formik>
+
       <div className="forgot-password">
-        <span onClick={handleForgotPassword}>Forgot Password?</span>
+        <span onClick={() => navigate("/forgot-password")}>
+          Forgot Password?
+        </span>
       </div>
     </div>
   );
