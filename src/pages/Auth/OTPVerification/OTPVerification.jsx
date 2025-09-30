@@ -14,7 +14,6 @@ export default function OTPVerification() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // ✅ get email from navigation state
   useEffect(() => {
     if (location.state && location.state.email) {
       setEmail(location.state.email);
@@ -23,10 +22,9 @@ export default function OTPVerification() {
     }
   }, [location.state, navigate]);
 
-  // ✅ simulate fetching OTP when page loads
   useEffect(() => {
     const fetchOtp = async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500)); // fake delay
+      await new Promise((resolve) => setTimeout(resolve, 500)); 
       const fakeOtp = "123456";
       setServerOtp(fakeOtp);
       console.log("Fetched OTP:", fakeOtp);
@@ -35,7 +33,6 @@ export default function OTPVerification() {
     fetchOtp();
   }, []);
 
-  // ✅ countdown timer
   useEffect(() => {
     let interval;
     if (timer > 0) {
@@ -76,7 +73,6 @@ export default function OTPVerification() {
     }
   };
 
-  // ✅ verify OTP without API
   const handleSubmit = async (e) => {
     e.preventDefault();
     const otpValue = otp.join("");
@@ -87,7 +83,7 @@ export default function OTPVerification() {
     }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 500)); // fake delay
+    await new Promise((resolve) => setTimeout(resolve, 500)); 
 
     if (otpValue === serverOtp) {
       alert("OTP verified successfully!");
@@ -99,10 +95,9 @@ export default function OTPVerification() {
     setIsSubmitting(false);
   };
 
-  // ✅ resend OTP without API
   const handleResend = async () => {
     setIsResending(true);
-    await new Promise((resolve) => setTimeout(resolve, 500)); // fake delay
+    await new Promise((resolve) => setTimeout(resolve, 500)); 
 
     const fakeOtp = "654321";
     setServerOtp(fakeOtp);
