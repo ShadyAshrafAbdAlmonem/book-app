@@ -6,12 +6,13 @@ import "./readbookcomponent.css";
 export default function ReadBookComponent() {
   const location = useLocation();
   const { book } = location.state || {};
-  const [isPlaying, setIsPlaying] = useState(false);
-  const audioRef = useRef(null);
+  const [isReading, setIsReading] = useState(false);
   const [speechRate, setSpeechRate] = useState(1);
   const [currentWordIndex, setCurrentWordIndex] = useState(null);
   const [bookWords, setBookWords] = useState([]);
   const synthRef = useRef(null);
+  const [speechVolume, setSpeechVolume] = useState(1.0); 
+  const [lastPosition, setLastPosition] = useState(0);
 
   useEffect(() => {
     if (book && book.content) {
@@ -20,14 +21,25 @@ export default function ReadBookComponent() {
     }
   }, [book]);
 
-  const handleReadAloud = (startIndex = 0) => {
+  const handleReadAloud = (startIndex = null) => {
     if (!book || !book.content) return;
 
-    let currentIndex = startIndex;
+    if (isReading) {
+      window.speechSynthesis.cancel();
+      setIsReading(false);
+      if (currentWordIndex !== null) {
+        setLastPosition(currentWordIndex);
+      }
+      return;
+    }
+
+    const currentIndex = startIndex !== null ? startIndex : lastPosition;
 
     const speakWord = () => {
       if (currentIndex >= bookWords.length) {
         window.speechSynthesis.cancel();
+        setIsReading(false);
+        setLastPosition(0); 
         return;
       }
 
@@ -36,14 +48,29 @@ export default function ReadBookComponent() {
       );
       speech.lang = "en-US";
       speech.rate = speechRate;
+      speech.volume = speechVolume;
       synthRef.current = speech;
 
       speech.onstart = () => {
         setCurrentWordIndex(currentIndex);
+        setIsReading(true);
       };
 
       speech.onend = () => {
-        currentIndex = bookWords.length;
+        if (window.speechSynthesis.pending === false && window.speechSynthesis.speaking === false) {
+          setLastPosition(bookWords.length); 
+          setIsReading(false);
+        }
+      };
+
+      speech.onboundary = (event) => {
+        if (event.name === 'word') {
+          const wordIndex = currentIndex + event.charIndex / 
+            (bookWords.slice(currentIndex).join(" ").length + 1) * 
+            (bookWords.length - currentIndex);
+          setLastPosition(Math.floor(wordIndex));
+          setCurrentWordIndex(Math.floor(wordIndex));
+        }
       };
 
       window.speechSynthesis.speak(speech);
@@ -55,23 +82,32 @@ export default function ReadBookComponent() {
 
   const handleRateChange = (e) => {
     setSpeechRate(e.target.value);
-    if (synthRef.current) {
+    if (synthRef.current && isReading) {
       window.speechSynthesis.cancel();
       handleReadAloud(currentWordIndex || 0);
     }
   };
 
-  const handleToggleMusic = () => {
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    setSpeechVolume(newVolume);
+    
+    if (isReading && synthRef.current) {
+      window.speechSynthesis.cancel();
+      handleReadAloud(currentWordIndex || 0);
     }
-    setIsPlaying(!isPlaying);
   };
 
   const handleWordClick = (index) => {
-    handleReadAloud(index);
+    if (isReading) {
+      window.speechSynthesis.cancel();
+      setIsReading(false);
+      setLastPosition(index);
+      setCurrentWordIndex(null);
+    } else {
+      setLastPosition(index);
+      handleReadAloud(index);
+    }
   };
 
   if (!book) {
@@ -118,22 +154,24 @@ export default function ReadBookComponent() {
           />
         </div>
 
+        <div className="volumeControl">
+          <label htmlFor="volume">Reading Volume: {Math.round(speechVolume * 100)}%</label>
+          <input
+            type="range"
+            id="volume"
+            min="0"
+            max="1"
+            step="0.01"
+            value={speechVolume}
+            onChange={handleVolumeChange}
+            className="slider"
+          />
+        </div>
+
         <div>
-          <button onClick={() => handleReadAloud(0)} className="button">
-            📢 Start Reading Aloud
+          <button onClick={() => handleReadAloud()} className="button">
+            {isReading ? "⏹️ Stop Reading" : "📢 Start Reading Aloud"}
           </button>
-
-          <button onClick={handleToggleMusic} className="button">
-            {isPlaying ? "⏸️ Pause Music" : "▶️ Play Calm Music"}
-          </button>
-
-          <audio ref={audioRef} loop>
-            <source
-              src="https://www.youtube.com/watch?v=10rqqwZdmGg"
-              type="audio/mpeg"
-            />
-            Your browser does not support the audio element.
-          </audio>
 
           <Link to="/home">
             <button className="button">Go back to Home</button>
