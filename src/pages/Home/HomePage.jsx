@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaHeart, FaExclamationCircle } from "react-icons/fa";
 import "./homeStyle.css";
 import { booksData } from "../../constants/booksData";
+import ReportDialogComponent from "../../components/dialogReport/ReportDialogComponent";
+import FilterSidebarComponent from "../../components/filterBook/FilterSidebarComponent";
+import MainContentComponent from "../../components/MainContent/MainContentComponent"; 
 
 export default function HomeComponent() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -120,180 +122,40 @@ export default function HomeComponent() {
     navigate("/booksaved", { state: { savedBooks } });
   };
 
-return (
+  return (
     <div className="home-page-container">
       <div className="home-content-wrapper">
         <div className="home-main-layout">
-          {/* Sidebar */}
-          <div className="sidebar">
-            <h2>Filter by Type</h2>
-            <div className="checkbox-container">
-              <input
-                type="checkbox"
-                value="economics"
-                onChange={handleTypeChange}
-              />
-              <label>Economics</label>
-            </div>
-            <div className="checkbox-container">
-              <input
-                type="checkbox"
-                value="policy"
-                onChange={handleTypeChange}
-              />
-              <label>Policy</label>
-            </div>
-            <div className="checkbox-container">
-              <input
-                type="checkbox"
-                value="religions"
-                onChange={handleTypeChange}
-              />
-              <label>Religions</label>
-            </div>
-          </div>
+          <FilterSidebarComponent 
+            onTypeChange={handleTypeChange} 
+            selectedTypes={selectedTypes} 
+          />
 
-          {/* Main content area */}
-          <div className="main-content-area">
-            <h1>Book Search</h1>
-            <div className="search-container">
-              <input
-                type="text"
-                placeholder="Search for a book by name..."
-                value={searchTerm}
-                onChange={handleSearch}
-                className="search-input"
-              />
-              <select
-                value={selectedTypeDropdown}
-                onChange={handleTypeDropdownChange}
-                className="custom-select"
-              >
-                <option value="">All Types</option>
-                <option value="economics">Economics</option>
-                <option value="policy">Policy</option>
-                <option value="religions">Religions</option>
-              </select>
-            </div>
-
-            <div className="books-grid">
-              {filteredBooks.length > 0 ? (
-                filteredBooks.map((book) => (
-                  <div key={book.id} className="book-item">
-                    <img
-                      src={book.img}
-                      alt={book.name}
-                      className="book-image"
-                      onClick={() => handleBookClick(book)}
-                    />
-                    <p className="book-name">{book.name}</p>
-                    {book.price > 0 ? (
-                      <p className="book-price not-free">Not Free - ${book.price}</p>
-                    ) : (
-                      <p className="book-price free">Free</p>
-                    )}
-
-                    <div className="book-actions">
-                      <FaHeart
-                        className={`save-icon ${savedBooks.some((b) => b.id === book.id) ? 'saved' : ''}`}
-                        onClick={() =>
-                          savedBooks.some((b) => b.id === book.id)
-                            ? null
-                            : handleSaveBook(book)
-                        }
-                      />
-                      <FaExclamationCircle
-                        className={`report-icon ${reportedBooks.includes(book.id) ? 'reported' : ''}`}
-                        onClick={() => handleReportBook(book)}
-                      />
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p className="no-books-message">No books found.</p>
-              )}
-            </div>
-
-            <div className="view-saved-books-container">
-              <button className="view-saved-books-btn" onClick={handleViewSavedBooks}>
-                View Saved Books
-              </button>
-            </div>
-          </div>
+          <MainContentComponent
+            searchTerm={searchTerm}
+            selectedTypeDropdown={selectedTypeDropdown}
+            filteredBooks={filteredBooks}
+            savedBooks={savedBooks}
+            reportedBooks={reportedBooks}
+            onSearchChange={handleSearch}
+            onTypeDropdownChange={handleTypeDropdownChange}
+            onBookClick={handleBookClick}
+            onSaveBook={handleSaveBook}
+            onReportBook={handleReportBook}
+            onViewSavedBooks={handleViewSavedBooks}
+          />
         </div>
       </div>
 
-      {/* Report Dialog */}
-      {reportDialogOpen && (
-        <div className="report-dialog-overlay">
-          <div className="report-dialog">
-            <h3>Report Book</h3>
-            <p>Reason for Reporting "{selectedBook?.name}"</p>
+      <ReportDialogComponent
+        isOpen={reportDialogOpen}
+        onClose={handleExitReportDialog}
+        onSubmit={handleReportSubmit}
+        bookName={selectedBook?.name}
+        reportReasons={reportReasons}
+        onReasonChange={handleReportReasonChange}
+      />
 
-            <div className="report-reason">
-              <label>Contains religious incitement</label>
-              <input
-                type="checkbox"
-                name="religious"
-                checked={reportReasons.religious}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-            <div className="report-reason">
-              <label>Contains political incitement</label>
-              <input
-                type="checkbox"
-                name="political"
-                checked={reportReasons.political}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-            <div className="report-reason">
-              <label>Contains violence</label>
-              <input
-                type="checkbox"
-                name="violence"
-                checked={reportReasons.violence}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-            <div className="report-reason">
-              <label>Contains foul language</label>
-              <input
-                type="checkbox"
-                name="foulLanguage"
-                checked={reportReasons.foulLanguage}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-            <div className="report-reason">
-              <label>Contains insulting words</label>
-              <input
-                type="checkbox"
-                name="insulting"
-                checked={reportReasons.insulting}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-            <div className="report-reason">
-              <label>Contains pornographic words</label>
-              <input
-                type="checkbox"
-                name="pornographic"
-                checked={reportReasons.pornographic}
-                onChange={handleReportReasonChange}
-              />
-            </div>
-
-            <div className="report-dialog-actions">
-              <button className="cancel-btn" onClick={handleExitReportDialog}>Cancel</button>
-              <button className="submit-btn" onClick={handleReportSubmit}>Submit</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Report Submitted Notification */}
       {reportSubmitted && (
         <div className="report-submitted-notification">
           Your report has been submitted successfully!
