@@ -1,10 +1,21 @@
+// src/utils/fakeAuth.js
 import { v4 as uuidv4 } from "uuid";
 
+/* --------------------------------------------------------------
+   1. Fake JWT (header.payload.signature) – looks real in dev tools
+   -------------------------------------------------------------- */
+const fakeJwt = (payload) => {
+  const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+  const pl = btoa(
+    JSON.stringify({ ...payload, iat: Date.now() / 1000 })
+  );
+  const signature = btoa("fake-signature"); // never use in prod
+  return `${header}.${pl}.${signature}`;
+};
 
-const fakeJwt = (payload) =>
-  btoa(JSON.stringify({ ...payload, iat: Date.now() / 1000 }));
-
-
+/* --------------------------------------------------------------
+   2. Fake accounts – edit / add users here
+   -------------------------------------------------------------- */
 export const FAKE_ACCOUNTS = [
   {
     id: uuidv4(),
@@ -36,19 +47,39 @@ export const FAKE_ACCOUNTS = [
   },
 ];
 
+/* --------------------------------------------------------------
+   3. Seed function – runs only once
+   -------------------------------------------------------------- */
+const SEED_FLAG = "fakeAccountsSeeded";
 
 export const seedFakeAccounts = () => {
-  const key = "fakeAccountsSeeded";
-  if (localStorage.getItem(key)) return; 
+  if (localStorage.getItem(SEED_FLAG)) {
+    console.info("Fake accounts already seeded – skipping.");
+    return;
+  }
 
   FAKE_ACCOUNTS.forEach((acc) => {
     const token = fakeJwt({ sub: acc.id, role: acc.role });
-    const enriched = { ...acc, token };
 
-    localStorage.setItem(`authUser_${acc.email}`, JSON.stringify(enriched));
+    // Store clean user object (no token inside)
+    localStorage.setItem(`authUser_${acc.email}`, JSON.stringify(acc));
+
+    // Store JWT separately (for API calls)
     localStorage.setItem(`authToken_${acc.email}`, token);
   });
 
-  localStorage.setItem(key, "true");
-  console.log("Fake accounts seeded into localStorage");
+  localStorage.setItem(SEED_FLAG, "true");
+  console.log(`Seeded ${FAKE_ACCOUNTS.length} fake accounts`);
+};
+
+/* --------------------------------------------------------------
+   4. Helper to wipe everything (dev / testing)
+   -------------------------------------------------------------- */
+export const clearFakeAccounts = () => {
+  FAKE_ACCOUNTS.forEach((acc) => {
+    localStorage.removeItem(`authUser_${acc.email}`);
+    localStorage.removeItem(`authToken_${acc.email}`);
+  });
+  localStorage.removeItem(SEED_FLAG);
+  console.log("All fake accounts cleared");
 };
