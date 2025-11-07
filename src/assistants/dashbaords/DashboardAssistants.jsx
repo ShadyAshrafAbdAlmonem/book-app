@@ -1,67 +1,101 @@
-import React from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import {
   useReactTable,
   getCoreRowModel,
   flexRender,
   createColumnHelper,
 } from "@tanstack/react-table";
-import { useNavigate } from "react-router-dom"; // ✅ add this
+import { useNavigate } from "react-router-dom";
+import { fetchDashboardStats } from "../../api/dashboardStats/dashboardStats"; 
 import "./DashboardAssistants.css";
 
 const Dashboard = () => {
   const navigate = useNavigate();
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const stats = {
-    accounts: 1250,
-    visitors: 8420,
-    authors: 85,
-    booksSold: 3240,
-    booksNotSold: 760,
-    bestSellingBooks: 42,
-    leastSellingBooks: 18,
-  };
+  useEffect(() => {
+    const loadStats = async () => {
+      try {
+        const data = await fetchDashboardStats();
+        setStats(data);
+      } catch (err) {
+        setError("Failed to load dashboard statistics.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadStats();
+  }, []);
 
-  const statsData = [
-    { name: "Existing Accounts", value: stats.accounts, key: "accounts" },
-    { name: "Visitors", value: stats.visitors, key: "visitors" },
-    { name: "Authors", value: stats.authors, key: "authors" },
-    { name: "Books Sold", value: stats.booksSold, key: "booksSold" },
-    { name: "Books Not Sold", value: stats.booksNotSold, key: "booksNotSold" },
-    { name: "Best-selling Books", value: stats.bestSellingBooks, key: "best" },
-    { name: "Least-selling Books", value: stats.leastSellingBooks, key: "least" },
-  ];
+  const statsData = useMemo(
+    () =>
+      stats
+        ? [
+            { name: "Existing Accounts", value: stats.accounts, key: "accounts" },
+            { name: "Visitors", value: stats.visitors, key: "visitors" },
+            { name: "Authors", value: stats.authors, key: "authors" },
+            { name: "Books Sold", value: stats.booksSold, key: "booksSold" },
+            { name: "Books Not Sold", value: stats.booksNotSold, key: "booksNotSold" },
+            { name: "Best-selling Books", value: stats.bestSellingBooks, key: "best" },
+            { name: "Least-selling Books", value: stats.leastSellingBooks, key: "least" },
+          ]
+        : [],
+    [stats]
+  );
 
-  const columnHelper = createColumnHelper();
-  const columns = [
-    columnHelper.accessor("name", {
-      header: "Statistic",
-      cell: (info) => {
-        const row = info.row.original;
-        return (
-          <span
-            style={{ cursor: row.key === "accounts" ? "pointer" : "default", color: row.key === "accounts" ? "blue" : "inherit" }}
-            onClick={() => {
-              if (row.key === "accounts") {
-                navigate("/accounts"); // ✅ navigate on click
-              }
-            }}
-          >
-            {info.getValue()}
-          </span>
-        );
-      },
-    }),
-    columnHelper.accessor("value", {
-      header: "Value",
-      cell: (info) => info.getValue(),
-    }),
-  ];
+  const columns = useMemo(
+    () => {
+      const columnHelper = createColumnHelper();
+      return [
+        columnHelper.accessor("name", {
+          header: "Statistic",
+          cell: (info) => {
+            const row = info.row.original;
+            return (
+              <span
+                style={{
+                  cursor: row.key === "accounts" ? "pointer" : "default",
+                  color: row.key === "accounts" ? "blue" : "inherit",
+                }}
+                onClick={() => row.key === "accounts" && navigate("/accounts")}
+              >
+                {info.getValue()}
+              </span>
+            );
+          },
+        }),
+        columnHelper.accessor("value", {
+          header: "Value",
+          cell: (info) => info.getValue(),
+        }),
+      ];
+    },
+    [navigate]
+  );
 
   const table = useReactTable({
     data: statsData,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
+
+  if (loading) {
+    return (
+      <div className="dashboard">
+        <div className="loading-spinner">Loading dashboard…</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="dashboard">
+        <div className="error-message">{error}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="dashboard">

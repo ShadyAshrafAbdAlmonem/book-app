@@ -3,8 +3,8 @@
   color: #fff;
   padding: 40px 0 20px;
   width: 100%;
-  flex-shrink: 0; /* Prevents the footer from shrinking */
-  margin-top: auto; /* This pushes the footer to the bottom */
+  flex-shrink: 0; 
+  margin-top: auto; 
 }
 
 .footer-content {

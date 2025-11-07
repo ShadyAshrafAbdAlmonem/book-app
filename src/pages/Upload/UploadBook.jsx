@@ -7,7 +7,6 @@ const UploadBook = () => {
   const coverImageRef = useRef(null);
   const bookFileRef = useRef(null);
   
-  // Form data state
   const [bookData, setBookData] = useState({
     bookName: '',
     bookType: '',
@@ -19,7 +18,6 @@ const UploadBook = () => {
     bookFileName: ''
   });
 
-  // Form validation state
   const [formErrors, setFormErrors] = useState({
     bookName: '',
     bookType: '',
@@ -29,7 +27,6 @@ const UploadBook = () => {
     bookFile: ''
   });
 
-  // Track which fields have been touched
   const [touchedFields, setTouchedFields] = useState({
     bookName: false,
     bookType: false,
@@ -39,13 +36,10 @@ const UploadBook = () => {
     bookFile: false
   });
 
-  // Form validity state
   const [isFormValid, setIsFormValid] = useState(false);
   
-  // Dialog visibility state
   const [showDialog, setShowDialog] = useState(false);
 
-  // Book type options
   const bookTypes = [
     { id: 'fiction', name: 'Fiction' },
     { id: 'non-fiction', name: 'Non-Fiction' },
@@ -59,12 +53,10 @@ const UploadBook = () => {
     { id: 'children', name: 'Children' }
   ];
 
-  // Validate form whenever bookData or touchedFields changes
   useEffect(() => {
     validateForm();
   }, [bookData, touchedFields]);
 
-  // Validate the entire form
   const validateForm = () => {
     const errors = {
       bookName: touchedFields.bookName && !bookData.bookName ? 'Book name is required' : '',
@@ -81,7 +73,6 @@ const UploadBook = () => {
 
     setFormErrors(errors);
     
-    // Check if form is valid (no errors and all required fields filled)
     const isValid = Object.values(errors).every(error => error === '') &&
                     bookData.bookName && bookData.bookType && bookData.authorEmail && 
                     bookData.phoneNumber && bookData.coverImage && bookData.bookFile;
@@ -91,7 +82,6 @@ const UploadBook = () => {
     return isValid;
   };
 
-  // Mark a field as touched when it loses focus
   const handleBlur = (fieldName) => {
     setTouchedFields({
       ...touchedFields,
@@ -99,7 +89,6 @@ const UploadBook = () => {
     });
   };
 
-  // Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setBookData({
@@ -108,11 +97,9 @@ const UploadBook = () => {
     });
   };
 
-  // Handle cover image upload
   const handleCoverImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Check if file is an image
       if (!file.type.match('image.*')) {
         setFormErrors({
           ...formErrors,
@@ -128,18 +115,15 @@ const UploadBook = () => {
       });
     }
     
-    // Mark cover image as touched
     setTouchedFields({
       ...touchedFields,
       coverImage: true
     });
   };
 
-  // Handle book file upload
   const handleBookFileUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
-      // Check if file is PDF or Word
       if (!file.type.match('application/pdf') && 
           !file.type.match('application/msword') && 
           !file.type.match('application/vnd.openxmlformats-officedocument.wordprocessingml.document')) {
@@ -150,7 +134,6 @@ const UploadBook = () => {
         return;
       }
       
-      // Check file size (limit to 10MB)
       if (file.size > 10 * 1024 * 1024) {
         setFormErrors({
           ...formErrors,
@@ -166,14 +149,12 @@ const UploadBook = () => {
       });
     }
     
-    // Mark book file as touched
     setTouchedFields({
       ...touchedFields,
       bookFile: true
     });
   };
 
-  // Trigger file input clicks
   const triggerCoverImageInput = () => {
     coverImageRef.current.click();
   };
@@ -182,11 +163,9 @@ const UploadBook = () => {
     bookFileRef.current.click();
   };
 
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Mark all fields as touched to show all validation errors
     const allTouched = {
       bookName: true,
       bookType: true,
@@ -197,19 +176,15 @@ const UploadBook = () => {
     };
     setTouchedFields(allTouched);
     
-    // Validate form before submission
     if (!validateForm()) {
       return;
     }
     
-    // Here you would typically send the data to your backend
     console.log("Book uploaded:", bookData);
     
-    // Show the dialog instead of an alert
     setShowDialog(true);
   };
 
-  // Close dialog and navigate to home
   const closeDialogAndNavigate = () => {
     setShowDialog(false);
     navigate('/home');
@@ -221,7 +196,6 @@ const UploadBook = () => {
         <h1>Upload Your Book</h1>
         
         <form onSubmit={handleSubmit} className="upload-book-form">
-          {/* Book Name */}
           <div className="form-group">
             <label htmlFor="bookName">Book Name</label>
             <input
@@ -237,7 +211,6 @@ const UploadBook = () => {
             {formErrors.bookName && <div className="error-message">{formErrors.bookName}</div>}
           </div>
           
-          {/* Book Type */}
           <div className="form-group">
             <label htmlFor="bookType">Book Type</label>
             <select
@@ -258,7 +231,6 @@ const UploadBook = () => {
             {formErrors.bookType && <div className="error-message">{formErrors.bookType}</div>}
           </div>
           
-          {/* Cover Image Upload */}
           <div className="form-group">
             <label>Cover Image</label>
             <div className="file-upload-container" onClick={triggerCoverImageInput}>
@@ -286,7 +258,6 @@ const UploadBook = () => {
             {formErrors.coverImage && <div className="error-message">{formErrors.coverImage}</div>}
           </div>
           
-          {/* Book File Upload */}
           <div className="form-group">
             <label>Book File (PDF or Word)</label>
             <div className="file-upload-container" onClick={triggerBookFileInput}>
@@ -316,7 +287,6 @@ const UploadBook = () => {
             {formErrors.bookFile && <div className="error-message">{formErrors.bookFile}</div>}
           </div>
           
-          {/* Author Email */}
           <div className="form-group">
             <label htmlFor="authorEmail">Your Email</label>
             <input
@@ -332,7 +302,6 @@ const UploadBook = () => {
             {formErrors.authorEmail && <div className="error-message">{formErrors.authorEmail}</div>}
           </div>
           
-          {/* Phone Number */}
           <div className="form-group">
             <label htmlFor="phoneNumber">Phone Number</label>
             <input
@@ -348,7 +317,6 @@ const UploadBook = () => {
             {formErrors.phoneNumber && <div className="error-message">{formErrors.phoneNumber}</div>}
           </div>
           
-          {/* Action Buttons */}
           <div className="form-actions">
             <button 
               type="submit" 
@@ -368,7 +336,6 @@ const UploadBook = () => {
         </form>
       </div>
       
-      {/* Confirmation Dialog */}
       {showDialog && (
         <div className="dialog-overlay">
           <div className="dialog-box">

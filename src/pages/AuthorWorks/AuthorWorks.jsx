@@ -97,7 +97,6 @@ const AuthorWorks = () => {
     navigate(`/book/${bookId}`);
   };
   
-  // Handle back button
   const handleBack = () => {
     navigate(-1);
   };

@@ -1,4 +1,3 @@
-// assistants/BookDetailBeforeAdventure/BookDetailBeforeAdventure.jsx
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './BookDetailBeforeAdventure.css';
@@ -7,10 +6,8 @@ const BookDetailBeforeAdventure = () => {
   const location = useLocation();
   const navigate = useNavigate();
   
-  // Get book data from location state
   const { book } = location.state || {};
   
-  // Handle case where book data is not available
   if (!book) {
     return (
       <div className="book-detail-page">
@@ -25,7 +22,6 @@ const BookDetailBeforeAdventure = () => {
   }
 
   const handleDownload = () => {
-    // In a real application, this would trigger an actual file download
     console.log(`Downloading file: ${book.fileUrl}`);
     alert(`Downloading: ${book.bookName}`);
   };

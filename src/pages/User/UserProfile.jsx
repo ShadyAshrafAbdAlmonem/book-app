@@ -6,7 +6,6 @@ const UserProfile = () => {
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
   
-  // User data state
   const [userData, setUserData] = useState({
     name: 'John Doe',
     email: 'john.doe@example.com',
@@ -17,7 +16,6 @@ const UserProfile = () => {
     previewImage: null
   });
 
-  // Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setUserData({
@@ -26,7 +24,6 @@ const UserProfile = () => {
     });
   };
 
-  // Handle image upload
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -38,16 +35,13 @@ const UserProfile = () => {
     }
   };
 
-  // Trigger file input click
   const triggerFileInput = () => {
     fileInputRef.current.click();
   };
 
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // Validate password change if requested
     if (userData.newPassword) {
       if (userData.newPassword !== userData.confirmPassword) {
         alert("New passwords don't match!");
@@ -60,11 +54,9 @@ const UserProfile = () => {
       }
     }
     
-    // Here you would typically send the data to your backend
     console.log("Profile updated:", userData);
     alert("Profile updated successfully!");
     
-    // Navigate back to home or previous page
     navigate('/home');
   };
 
@@ -74,7 +66,6 @@ const UserProfile = () => {
         <h2>User Profile</h2>
         
         <form onSubmit={handleSubmit} className="profile-form">
-          {/* Profile Image Section */}
           <div className="profile-image-section">
             <div className="profile-image-container" onClick={triggerFileInput}>
               {userData.previewImage ? (
@@ -101,7 +92,6 @@ const UserProfile = () => {
             />
           </div>
           
-          {/* User Information Section */}
           <div className="form-section">
             <h3>Personal Information</h3>
             
@@ -130,7 +120,6 @@ const UserProfile = () => {
             </div>
           </div>
           
-          {/* Password Change Section */}
           <div className="form-section">
             <h3>Change Password</h3>
             <p className="password-info">Leave blank if you don't want to change your password</p>
@@ -169,7 +158,6 @@ const UserProfile = () => {
             </div>
           </div>
           
-          {/* Action Buttons */}
           <div className="form-actions">
             <button type="submit" className="btn-primary">Save Changes</button>
             <button 

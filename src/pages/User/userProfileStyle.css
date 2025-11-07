@@ -6,7 +6,7 @@
   padding: 30px;
   width: 100%;
   max-width: 800px;
-  margin: 20px auto; /* Add margin for spacing */
+  margin: 20px auto; 
 }
 
 .profile-card h2 {
@@ -22,14 +22,13 @@
   gap: 20px;
 }
 
-/* Profile Image Section */
 .profile-image-section {
   display: flex;
   flex-direction: column;
   align-items: center;
   margin-bottom: 20px;
-  position: relative; /* Added positioning */
-  z-index: 3; /* Added z-index */
+  position: relative; 
+  z-index: 3; 
 }
 
 .profile-image-container {
@@ -41,7 +40,7 @@
   cursor: pointer;
   border: 3px solid #f0f0f0;
   transition: border-color 0.3s ease;
-  z-index: 4; /* Added z-index */
+  z-index: 4; 
 }
 
 .profile-image-container:hover {
@@ -79,7 +78,7 @@
   font-size: 0.9rem;
   opacity: 0;
   transition: opacity 0.3s ease;
-  z-index: 5; /* Added z-index */
+  z-index: 5; 
 }
 
 .profile-image-container:hover .image-upload-overlay {
@@ -90,12 +89,11 @@
   display: none;
 }
 
-/* Form Sections */
 .form-section {
   border-bottom: 1px solid #eee;
   padding-bottom: 20px;
-  position: relative; /* Added positioning */
-  z-index: 2; /* Added z-index */
+  position: relative; 
+  z-index: 2; 
 }
 
 .form-section:last-child {
@@ -106,8 +104,8 @@
   color: #444;
   margin-bottom: 15px;
   font-size: 1.2rem;
-  position: relative; /* Added positioning */
-  z-index: 3; /* Added z-index */
+  position: relative; 
+  z-index: 3; 
 }
 
 .password-info {
@@ -117,11 +115,10 @@
   font-style: italic;
 }
 
-/* Form Groups */
 .form-group {
   margin-bottom: 20px;
-  position: relative; /* Added positioning */
-  z-index: 2; /* Added z-index */
+  position: relative; 
+  z-index: 2; 
 }
 
 .form-group label {
@@ -129,8 +126,8 @@
   margin-bottom: 8px;
   color: #555;
   font-weight: 500;
-  position: relative; /* Added positioning */
-  z-index: 3; /* Added z-index */
+  position: relative;
+  z-index: 3; 
 }
 
 .form-group input {
@@ -140,8 +137,8 @@
   border-radius: 4px;
   font-size: 1rem;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  position: relative; /* Added positioning */
-  z-index: 2; /* Added z-index */
+  position: relative; 
+  z-index: 2; 
 }
 
 .form-group input:focus {
@@ -150,14 +147,13 @@
   box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
 }
 
-/* Form Actions */
 .form-actions {
   display: flex;
   justify-content: center;
   gap: 15px;
   margin-top: 10px;
-  position: relative; /* Added positioning */
-  z-index: 2; /* Added z-index */
+  position: relative; 
+  z-index: 2; 
 }
 
 .btn-primary, .btn-secondary {
@@ -167,8 +163,8 @@
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.3s ease, transform 0.1s ease;
-  position: relative; /* Added positioning */
-  z-index: 3; /* Added z-index */
+  position: relative; 
+  z-index: 3; 
 }
 
 .btn-primary {
@@ -193,11 +189,10 @@
   transform: translateY(1px);
 }
 
-/* Responsive Design */
 @media (max-width: 768px) {
   .user-profile-container {
     padding: 15px;
-    margin-top: 90px; /* Adjusted for mobile */
+    margin-top: 90px; 
   }
   
   .profile-card {

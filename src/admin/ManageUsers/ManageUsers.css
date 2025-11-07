@@ -1,4 +1,3 @@
-/* admin/ManageUsers.css */
 .manage-users-page {
   padding: 20px;
   font-family: 'Arial', sans-serif;
@@ -248,7 +247,6 @@
   font-style: italic;
 }
 
-/* Media query for responsive design */
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

@@ -1,4 +1,3 @@
-/* admin/CreateAccount.css */
 .create-account-page {
   padding: 20px;
   font-family: 'Arial', sans-serif;
@@ -129,7 +128,6 @@
   margin-bottom: 20px;
 }
 
-/* Media query for responsive design */
 @media (max-width: 768px) {
   .form-row {
     grid-template-columns: 1fr;

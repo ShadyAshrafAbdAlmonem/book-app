@@ -1,124 +1,80 @@
-// admin/ManageUsers.jsx
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './ManageUsers.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { fetchUsers } from "../../api/users/users"; 
+import "./ManageUsers.css";
 
 const ManageUsers = () => {
   const navigate = useNavigate();
-  
-  // Sample data - in a real app, this would come from an API
-  const [users, setUsers] = useState([
-    {
-      id: 1,
-      username: 'user1',
-      firstName: 'James',
-      lastName: 'Wilson',
-      email: 'james.wilson@example.com',
-      joinDate: '2023-01-15',
-      status: 'active', // 'active' or 'stopped'
-      purchasedBooks: [
-        { id: 101, title: 'The Mystery of the Lost Key', purchaseDate: '2023-03-20' },
-        { id: 102, title: 'Beyond the Stars', purchaseDate: '2023-05-12' }
-      ],
-      comments: [
-        { id: 201, bookTitle: 'The Mystery of the Lost Key', content: 'Great book with an intriguing plot!', date: '2023-04-05' },
-        { id: 202, bookTitle: 'Beyond the Stars', content: 'Fascinating sci-fi concepts, but the ending was predictable.', date: '2023-06-18' }
-      ]
-    },
-    {
-      id: 2,
-      username: 'user2',
-      firstName: 'Emma',
-      lastName: 'Johnson',
-      email: 'emma.johnson@example.com',
-      joinDate: '2023-02-20',
-      status: 'active',
-      purchasedBooks: [
-        { id: 103, title: 'The Art of Cooking', purchaseDate: '2023-04-10' }
-      ],
-      comments: [
-        { id: 203, bookTitle: 'The Art of Cooking', content: 'The recipes are easy to follow and delicious!', date: '2023-05-22' }
-      ]
-    },
-    {
-      id: 3,
-      username: 'user3',
-      firstName: 'Michael',
-      lastName: 'Brown',
-      email: 'michael.brown@example.com',
-      joinDate: '2023-03-10',
-      status: 'stopped',
-      purchasedBooks: [
-        { id: 104, title: 'Historical Events of the 20th Century', purchaseDate: '2023-05-15' },
-        { id: 105, title: 'Programming Fundamentals', purchaseDate: '2023-07-20' }
-      ],
-      comments: [
-        { id: 204, bookTitle: 'Historical Events of the 20th Century', content: 'Very informative and well-researched.', date: '2023-06-10' },
-        { id: 205, bookTitle: 'Programming Fundamentals', content: 'Great for beginners, but lacks advanced topics.', date: '2023-08-05' }
-      ]
-    },
-    {
-      id: 4,
-      username: 'user4',
-      firstName: 'Sophia',
-      lastName: 'Davis',
-      email: 'sophia.davis@example.com',
-      joinDate: '2023-04-05',
-      status: 'active',
-      purchasedBooks: [
-        { id: 106, title: 'Beyond the Stars', purchaseDate: '2023-06-12' },
-        { id: 107, title: 'The Mystery of the Lost Key', purchaseDate: '2023-08-18' }
-      ],
-      comments: [
-        { id: 206, bookTitle: 'Beyond the Stars', content: 'Mind-blowing concepts and vivid descriptions!', date: '2023-07-15' }
-      ]
-    },
-    {
-      id: 5,
-      username: 'user5',
-      firstName: 'William',
-      lastName: 'Miller',
-      email: 'william.miller@example.com',
-      joinDate: '2023-05-12',
-      status: 'active',
-      purchasedBooks: [
-        { id: 108, title: 'Programming Fundamentals', purchaseDate: '2023-07-25' }
-      ],
-      comments: [
-        { id: 207, bookTitle: 'Programming Fundamentals', content: 'Comprehensive guide with practical examples.', date: '2023-08-30' }
-      ]
-    }
-  ]);
 
+  const [users, setUsers] = useState([]);
   const [expandedUserId, setExpandedUserId] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+
+  useEffect(() => {
+    const loadUsers = async () => {
+      try {
+        const data = await fetchUsers();
+        setUsers(data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load users.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadUsers();
+  }, []);
+
 
   const toggleUserDetails = (userId) => {
-    setExpandedUserId(expandedUserId === userId ? null : userId);
+    setExpandedUserId((prev) => (prev === userId ? null : userId));
   };
 
   const handleStop = (id) => {
-    setUsers(users.map(user => 
-      user.id === id 
-        ? { ...user, status: user.status === 'active' ? 'stopped' : 'active' } 
-        : user
-    ));
-    
-    // In a real app, this would make an API call to update the status
+    setUsers((prev) =>
+      prev.map((u) =>
+        u.id === id
+          ? { ...u, status: u.status === "active" ? "stopped" : "active" }
+          : u
+      )
+    );
     console.log(`Toggled status for user ${id}`);
   };
 
   const handleRemove = (id) => {
-    if (window.confirm('Are you sure you want to remove this user? This action cannot be undone.')) {
-      setUsers(users.filter(user => user.id !== id));
-      
-      // In a real app, this would make an API call to remove the user
+    if (
+      window.confirm(
+        "Are you sure you want to remove this user? This action cannot be undone."
+      )
+    ) {
+      setUsers((prev) => prev.filter((u) => u.id !== id));
       console.log(`Removed user ${id}`);
     }
   };
 
   const handleBack = () => {
-    navigate('/admin-dashboard');
+    navigate("/admin-dashboard");
   };
+
+
+  if (loading) {
+    return (
+      <div className="manage-users-page">
+        <div className="loading-spinner">Loading users…</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="manage-users-page">
+        <div className="error-message">{error}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="manage-users-page">
@@ -126,10 +82,10 @@ const ManageUsers = () => {
         <div className="page-header">
           <h1 className="page-title">Manage Users</h1>
           <button className="back-btn" onClick={handleBack}>
-            &larr; Back to Dashboard
+            Back to Dashboard
           </button>
         </div>
-        
+
         {users.length === 0 ? (
           <div className="no-users">
             <p>No users found.</p>
@@ -149,29 +105,44 @@ const ManageUsers = () => {
               <tbody>
                 {users.map((user) => (
                   <React.Fragment key={user.id}>
-                    <tr 
-                      className={`user-row ${user.status === 'stopped' ? 'stopped' : ''} ${expandedUserId === user.id ? 'expanded' : ''}`}
+                    <tr
+                      className={`user-row ${
+                        user.status === "stopped" ? "stopped" : ""
+                      } ${
+                        expandedUserId === user.id ? "expanded" : ""
+                      }`}
                       onClick={() => toggleUserDetails(user.id)}
                     >
                       <td className="user-info">
-                        <div className="user-name">{user.firstName} {user.lastName}</div>
+                        <div className="user-name">
+                          {user.firstName} {user.lastName}
+                        </div>
                         <div className="user-username">@{user.username}</div>
                       </td>
                       <td>{user.email}</td>
                       <td>{user.joinDate}</td>
                       <td>
-                        <span className={`status-badge ${user.status}`}>
+                        <span
+                          className={`status-badge ${user.status}`}
+                        >
                           {user.status}
                         </span>
                       </td>
-                      <td className="actions-cell" onClick={(e) => e.stopPropagation()}>
-                        <button 
-                          className={`action-btn ${user.status === 'active' ? 'stop-btn' : 'activate-btn'}`}
+                      <td
+                        className="actions-cell"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <button
+                          className={`action-btn ${
+                            user.status === "active"
+                              ? "stop-btn"
+                              : "activate-btn"
+                          }`}
                           onClick={() => handleStop(user.id)}
                         >
-                          {user.status === 'active' ? 'Stop' : 'Activate'}
+                          {user.status === "active" ? "Stop" : "Activate"}
                         </button>
-                        <button 
+                        <button
                           className="action-btn remove-btn"
                           onClick={() => handleRemove(user.id)}
                         >
@@ -179,6 +150,7 @@ const ManageUsers = () => {
                         </button>
                       </td>
                     </tr>
+
                     {expandedUserId === user.id && (
                       <tr className="user-details-row">
                         <td colSpan="5">
@@ -189,8 +161,12 @@ const ManageUsers = () => {
                                 <ul className="books-list">
                                   {user.purchasedBooks.map((book) => (
                                     <li key={book.id} className="book-item">
-                                      <span className="book-title">{book.title}</span>
-                                      <span className="purchase-date">Purchased on: {book.purchaseDate}</span>
+                                      <span className="book-title">
+                                        {book.title}
+                                      </span>
+                                      <span className="purchase-date">
+                                        Purchased on: {book.purchaseDate}
+                                      </span>
                                     </li>
                                   ))}
                                 </ul>
@@ -198,6 +174,7 @@ const ManageUsers = () => {
                                 <p className="no-data">No purchased books</p>
                               )}
                             </div>
+
                             <div className="details-section">
                               <h3>Comments</h3>
                               {user.comments.length > 0 ? (
@@ -205,10 +182,16 @@ const ManageUsers = () => {
                                   {user.comments.map((comment) => (
                                     <li key={comment.id} className="comment-item">
                                       <div className="comment-header">
-                                        <span className="comment-book">{comment.bookTitle}</span>
-                                        <span className="comment-date">{comment.date}</span>
+                                        <span className="comment-book">
+                                          {comment.bookTitle}
+                                        </span>
+                                        <span className="comment-date">
+                                          {comment.date}
+                                        </span>
                                       </div>
-                                      <p className="comment-content">{comment.content}</p>
+                                      <p className="comment-content">
+                                        {comment.content}
+                                      </p>
                                     </li>
                                   ))}
                                 </ul>

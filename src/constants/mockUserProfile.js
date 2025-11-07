@@ -1,0 +1,48 @@
+export const mockUserProfile = {
+  user: {
+    id: "1",
+    name: "John Author",
+    email: "john.author@example.com",
+    bio: "Passionate writer and storyteller. Love to create worlds that readers can get lost in.",
+    joinDate: "2020-03-15",
+    profileImage: "https://picsum.photos/seed/user1/200/200.jpg",
+  },
+  books: [
+    {
+      id: "101",
+      title: "The Mystery of the Lost Kingdom",
+      publishDate: "2021-05-20",
+      fans: 125000,
+      buyers: 450000,
+      comments: 8200,
+      status: "Published",
+    },
+    {
+      id: "102",
+      title: "Beyond the Horizon",
+      publishDate: "2022-01-15",
+      fans: 98000,
+      buyers: 320000,
+      comments: 5600,
+      status: "Published",
+    },
+    {
+      id: "103",
+      title: "Shadows of the Past",
+      publishDate: "2023-03-10",
+      fans: 75000,
+      buyers: 210000,
+      comments: 3400,
+      status: "Published",
+    },
+    {
+      id: "104",
+      title: "The Silent Echo",
+      publishDate: null,
+      fans: 0,
+      buyers: 0,
+      comments: 0,
+      status: "Draft",
+    },
+  ],
+};

@@ -1,4 +1,3 @@
-/* admin/ManageAssistants.css */
 .manage-assistants-page {
   padding: 20px;
   font-family: 'Arial', sans-serif;
@@ -142,7 +141,6 @@
   background-color: #c0392b;
 }
 
-/* Media query for responsive design */
 @media (max-width: 768px) {
   .page-header {
     flex-direction: column;

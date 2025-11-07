@@ -1,93 +1,74 @@
-// admin/ManageAcceptedBooks.jsx
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './ManageAcceptedBooks.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { fetchAcceptedBooks } from "../../api/acceptedBooks/acceptedBooks"; 
+import "./ManageAcceptedBooks.css";
 
 const ManageAcceptedBooks = () => {
   const navigate = useNavigate();
-  
-  // Sample data - in a real app, this would come from an API
-  const [books, setBooks] = useState([
-    {
-      id: 1,
-      title: 'The Mystery of the Lost Key',
-      authorName: 'John Smith',
-      authorEmail: 'john.smith@example.com',
-      acceptanceDate: '2023-05-15',
-      pageCount: 320,
-      status: 'active', // 'active' or 'stopped'
-      salesCount: 245,
-      genre: 'Mystery'
-    },
-    {
-      id: 2,
-      title: 'Beyond the Stars',
-      authorName: 'Emily Johnson',
-      authorEmail: 'emily.johnson@example.com',
-      acceptanceDate: '2023-06-20',
-      pageCount: 450,
-      status: 'active',
-      salesCount: 312,
-      genre: 'Science Fiction'
-    },
-    {
-      id: 3,
-      title: 'The Art of Cooking',
-      authorName: 'Michael Williams',
-      authorEmail: 'michael.williams@example.com',
-      acceptanceDate: '2023-07-10',
-      pageCount: 280,
-      status: 'stopped',
-      salesCount: 178,
-      genre: 'Cookbook'
-    },
-    {
-      id: 4,
-      title: 'Historical Events of the 20th Century',
-      authorName: 'Sarah Davis',
-      authorEmail: 'sarah.davis@example.com',
-      acceptanceDate: '2023-08-05',
-      pageCount: 520,
-      status: 'active',
-      salesCount: 421,
-      genre: 'History'
-    },
-    {
-      id: 5,
-      title: 'Programming Fundamentals',
-      authorName: 'Robert Brown',
-      authorEmail: 'robert.brown@example.com',
-      acceptanceDate: '2023-09-12',
-      pageCount: 380,
-      status: 'active',
-      salesCount: 267,
-      genre: 'Education'
-    }
-  ]);
+
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const loadBooks = async () => {
+      try {
+        const data = await fetchAcceptedBooks();
+        setBooks(data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load accepted books.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadBooks();
+  }, []);
+
 
   const handleStop = (id) => {
-    setBooks(books.map(book => 
-      book.id === id 
-        ? { ...book, status: book.status === 'active' ? 'stopped' : 'active' } 
-        : book
-    ));
-    
-    // In a real app, this would make an API call to update the status
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === id
+          ? { ...b, status: b.status === "active" ? "stopped" : "active" }
+          : b
+      )
+    );
     console.log(`Toggled status for book ${id}`);
   };
 
   const handleRemove = (id) => {
-    if (window.confirm('Are you sure you want to remove this book? This action cannot be undone.')) {
-      setBooks(books.filter(book => book.id !== id));
-      
-      // In a real app, this would make an API call to remove the book
+    if (
+      window.confirm(
+        "Are you sure you want to remove this book? This action cannot be undone."
+      )
+    ) {
+      setBooks((prev) => prev.filter((b) => b.id !== id));
       console.log(`Removed book ${id}`);
     }
   };
 
   const handleBack = () => {
-    navigate('/admin-dashboard');
+    navigate("/admin-dashboard");
   };
+
+
+  if (loading) {
+    return (
+      <div className="manage-books-page">
+        <div className="loading-spinner">Loading accepted books…</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="manage-books-page">
+        <div className="error-message">{error}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="manage-books-page">
@@ -95,10 +76,10 @@ const ManageAcceptedBooks = () => {
         <div className="page-header">
           <h1 className="page-title">Manage Accepted Books</h1>
           <button className="back-btn" onClick={handleBack}>
-            &larr; Back to Dashboard
+            Back to Dashboard
           </button>
         </div>
-        
+
         {books.length === 0 ? (
           <div className="no-books">
             <p>No accepted books found.</p>
@@ -120,7 +101,10 @@ const ManageAcceptedBooks = () => {
               </thead>
               <tbody>
                 {books.map((book) => (
-                  <tr key={book.id} className={book.status === 'stopped' ? 'stopped' : ''}>
+                  <tr
+                    key={book.id}
+                    className={book.status === "stopped" ? "stopped" : ""}
+                  >
                     <td className="book-title">{book.title}</td>
                     <td>
                       <div className="author-info">
@@ -138,13 +122,15 @@ const ManageAcceptedBooks = () => {
                       </span>
                     </td>
                     <td className="actions-cell">
-                      <button 
-                        className={`action-btn ${book.status === 'active' ? 'stop-btn' : 'activate-btn'}`}
+                      <button
+                        className={`action-btn ${
+                          book.status === "active" ? "stop-btn" : "activate-btn"
+                        }`}
                         onClick={() => handleStop(book.id)}
                       >
-                        {book.status === 'active' ? 'Stop' : 'Activate'}
+                        {book.status === "active" ? "Stop" : "Activate"}
                       </button>
-                      <button 
+                      <button
                         className="action-btn remove-btn"
                         onClick={() => handleRemove(book.id)}
                       >

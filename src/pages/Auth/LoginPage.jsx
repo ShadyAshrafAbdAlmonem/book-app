@@ -4,42 +4,53 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import axios from "axios";
 import "./logInComponentStyle.css";
+import { useAuth } from "../../contexts/AuthContext";
 
 export default function LoginComponent() {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState(null); 
+  const { login } = useAuth(); 
+  const [formData, setFormData] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const token = localStorage.getItem("authToken");
-    if (token) {
-      navigate("/home");
-    }
-  }, [navigate]);
 
-  useEffect(() => {
-    if (formData) {
-      const postData = async () => {
-        try {
-          setLoading(true);
-          const response = await axios.post(
-            "https://jsonplaceholder.typicode.com/posts",
-            formData
-          );
-          console.log("Login success:", response.data);
 
-          localStorage.setItem("authToken", "fake-jwt-token");
-          navigate("/home");
-        } catch (error) {
-          console.error("Login failed:", error);
-        } finally {
-          setLoading(false);
-        }
+useEffect(() => {
+  if (!formData) return;
+
+  const postData = async () => {
+    try {
+      setLoading(true);
+
+      await axios.post("https://jsonplaceholder.typicode.com/posts", formData);
+
+      const storedUserKey = `authUser_${formData.email}`;
+      const storedUser = localStorage.getItem(storedUserKey);
+
+      if (!storedUser) {
+        alert("Account not found. Did you run seedFakeAccounts()?");
+        return;
+      }
+
+      const user = JSON.parse(storedUser);
+
+      login(user);
+
+      const redirectMap = {
+        admin: "/admin-dashboard",
+        assistant: "/Dashboard-assistants",
+        user: "/home",
       };
-
-      postData();
+      navigate(redirectMap[user.role] || "/home");
+    } catch (error) {
+      console.error("Login failed:", error);
+      alert("Login failed. Please try again.");
+    } finally {
+      setLoading(false);
     }
-  }, [formData, navigate]);
+  };
+
+  postData();
+}, [formData, login, navigate]);
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -58,7 +69,7 @@ export default function LoginComponent() {
         initialValues={{ email: "", password: "" }}
         validationSchema={validationSchema}
         onSubmit={(values, { setSubmitting }) => {
-          setFormData(values);
+          setFormData(values); 
           setSubmitting(false);
         }}
       >
@@ -90,6 +101,7 @@ export default function LoginComponent() {
           </Form>
         )}
       </Formik>
+
 
       <div className="forgot-password">
         <span onClick={() => navigate("/forgot-password")}>

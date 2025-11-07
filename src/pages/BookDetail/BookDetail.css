@@ -1,4 +1,3 @@
-/* Book Detail Page Styles */
 .book-detail-container {
   padding: 20px;
   max-width: 1200px;
@@ -312,7 +311,6 @@
   border-radius: 8px;
 }
 
-/* Payment Modal Styles */
 .payment-modal-overlay {
   position: fixed;
   top: 0;
@@ -495,7 +493,6 @@
   background-color: #2980b9;
 }
 
-/* Additional payment method form styles */
 .payment-info {
   margin-bottom: 20px;
   padding: 15px;
@@ -536,7 +533,6 @@
 }
 
 
-/* Responsive adjustments */
 @media (max-width: 768px) {
   .book-header {
     flex-direction: column;

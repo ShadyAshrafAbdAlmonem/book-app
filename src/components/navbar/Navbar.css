@@ -46,6 +46,7 @@
 
 .author-dropdown {
   position: relative;
+  display: inline-block;
 }
 
 .dropdown-toggle {
@@ -79,7 +80,7 @@
   background-color: #333;
   min-width: 200px;
   box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-  z-index: 1;
+  z-index: 99999;
   border-radius: 4px;
   padding: 8px 0;
   margin-top: 10px;
@@ -123,6 +124,26 @@
   font-size: 1.8rem;
   font-weight: bold;
   text-decoration: none;
+}
+
+.navbar-container {
+  position: relative;
+  overflow: visible;
+}
+
+.dropdown-item.logout-btn {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.dropdown-item.logout-btn:hover {
+  color: #ff6b6b;
+  background-color: rgba(255, 107, 107, 0.1);
 }
 
 @media (max-width: 768px) {

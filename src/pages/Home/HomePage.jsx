@@ -4,7 +4,7 @@ import "./homeStyle.css";
 import { booksData } from "../../constants/booksData";
 import ReportDialogComponent from "../../components/dialogReport/ReportDialogComponent";
 import FilterSidebarComponent from "../../components/filterBook/FilterSidebarComponent";
-import MainContentComponent from "../../components/MainContent/MainContentComponent"; 
+import MainContentComponent from "../../components/MainContent/MainContentComponent";
 
 export default function HomeComponent() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -81,6 +81,8 @@ export default function HomeComponent() {
     setReportDialogOpen(true);
   };
 
+
+
   const handleReportReasonChange = (e) => {
     const { name, checked } = e.target;
     setReportReasons((prevReasons) => ({
@@ -126,9 +128,9 @@ export default function HomeComponent() {
     <div className="home-page-container">
       <div className="home-content-wrapper">
         <div className="home-main-layout">
-          <FilterSidebarComponent 
-            onTypeChange={handleTypeChange} 
-            selectedTypes={selectedTypes} 
+          <FilterSidebarComponent
+            onTypeChange={handleTypeChange}
+            selectedTypes={selectedTypes}
           />
 
           <MainContentComponent

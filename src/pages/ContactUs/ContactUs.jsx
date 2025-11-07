@@ -5,7 +5,6 @@ import './ContactUs.css';
 const ContactUs = () => {
   const navigate = useNavigate();
   
-  // Form state
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -13,14 +12,11 @@ const ContactUs = () => {
     message: ''
   });
   
-  // Form validation state
   const [errors, setErrors] = useState({});
   
-  // Form submission state
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  // Handle input changes
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -28,7 +24,6 @@ const ContactUs = () => {
       [name]: value
     });
     
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors({
         ...errors,
@@ -37,7 +32,6 @@ const ContactUs = () => {
     }
   };
   
-  // Validate form
   const validateForm = () => {
     const newErrors = {};
     
@@ -63,20 +57,17 @@ const ContactUs = () => {
     return Object.keys(newErrors).length === 0;
   };
   
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
     
     if (validateForm()) {
       setIsSubmitting(true);
       
-      // Simulate API call
       setTimeout(() => {
         console.log('Form submitted:', formData);
         setIsSubmitting(false);
         setIsSubmitted(true);
         
-        // Reset form
         setFormData({
           name: '',
           email: '',
@@ -87,7 +78,6 @@ const ContactUs = () => {
     }
   };
   
-  // Handle back button
   const handleBack = () => {
     navigate(-1);
   };
@@ -218,7 +208,6 @@ const ContactUs = () => {
         <div className="map-container">
           <h2>Find Us</h2>
           <div className="map-placeholder">
-            {/* In a real app, you would embed a map here */}
             <div className="map-image">
               <p>Map would be displayed here</p>
               <p>123 Book Street, Reading City</p>

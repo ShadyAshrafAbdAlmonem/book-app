@@ -1,6 +1,7 @@
 import React from "react";
 import { FaHeart, FaExclamationCircle } from "react-icons/fa";
 import "./mainContentStyle.css";
+import { useGuestAction } from "../../hooks/useGuestAction";
 
 const MainContentComponent = ({
   searchTerm,
@@ -15,12 +16,35 @@ const MainContentComponent = ({
   onReportBook,
   onViewSavedBooks
 }) => {
+  const { requireLogin } = useGuestAction(); 
+
+  const handleBookClick = (book) => {
+    if (!requireLogin("view this book")) return;
+
+    onBookClick(book); 
+  };
+
   const bookTypes = [
     { value: "", label: "All Types" },
     { value: "economics", label: "Economics" },
     { value: "policy", label: "Policy" },
     { value: "religions", label: "Religions" }
   ];
+
+  const handleSaveBook = (book) => {
+    if (!requireLogin("save this book")) return;
+    onSaveBook(book);
+  };
+
+  const handleReportBook = (book) => {
+    if (!requireLogin("report this book")) return;
+    onReportBook(book);
+  };
+
+  const handleViewSavedBooks = () => {
+    if (!requireLogin("view saved books")) return;
+    onViewSavedBooks();
+  };
 
   return (
     <div className="main-content-area">
@@ -54,7 +78,7 @@ const MainContentComponent = ({
                 src={book.img}
                 alt={book.name}
                 className="book-image"
-                onClick={() => onBookClick(book)}
+                onClick={() => handleBookClick(book)}
               />
               <p className="book-name">{book.name}</p>
               {book.price > 0 ? (
@@ -69,12 +93,12 @@ const MainContentComponent = ({
                   onClick={() =>
                     savedBooks.some((b) => b.id === book.id)
                       ? null
-                      : onSaveBook(book)
+                      : handleSaveBook(book) 
                   }
                 />
                 <FaExclamationCircle
                   className={`report-icon ${reportedBooks.includes(book.id) ? 'reported' : ''}`}
-                  onClick={() => onReportBook(book)}
+                  onClick={() => handleReportBook(book)} 
                 />
               </div>
             </div>
@@ -85,7 +109,7 @@ const MainContentComponent = ({
       </div>
 
       <div className="view-saved-books-container">
-        <button className="view-saved-books-btn" onClick={onViewSavedBooks}>
+        <button className="view-saved-books-btn" onClick={handleViewSavedBooks}>
           View Saved Books
         </button>
       </div>

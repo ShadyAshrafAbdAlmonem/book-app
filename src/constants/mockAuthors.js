@@ -1,0 +1,42 @@
+export const mockAuthors = [
+  {
+    id: "1",
+    name: "John Author",
+    bio: "Fantasy and science fiction writer with 5 published books.",
+    booksCount: 5,
+    joinDate: "2020-03-15",
+    profileImage: "https://picsum.photos/seed/author1/200/200.jpg",
+  },
+  {
+    id: "2",
+    name: "Jane Writer",
+    bio: "Romance novelist known for her contemporary love stories.",
+    booksCount: 8,
+    joinDate: "2019-07-22",
+    profileImage: "https://picsum.photos/seed/author2/200/200.jpg",
+  },
+  {
+    id: "3",
+    name: "Bob Novelist",
+    bio: "Mystery and thriller writer with a series of best-selling novels.",
+    booksCount: 12,
+    joinDate: "2018-11-05",
+    profileImage: "https://picsum.photos/seed/author3/200/200.jpg",
+  },
+  {
+    id: "4",
+    name: "Alice Storyteller",
+    bio: "Children's book author and illustrator.",
+    booksCount: 7,
+    joinDate: "2021-01-30",
+    profileImage: "https://picsum.photos/seed/author4/200/200.jpg",
+  },
+  {
+    id: "5",
+    name: "Charlie Wordsmith",
+    bio: "Historical fiction writer with a focus on medieval Europe.",
+    booksCount: 4,
+    joinDate: "2020-09-12",
+    profileImage: "https://picsum.photos/seed/author5/200/200.jpg",
+  },
+];

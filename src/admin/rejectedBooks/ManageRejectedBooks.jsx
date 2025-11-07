@@ -1,93 +1,75 @@
-// admin/ManageRejectedBooks.jsx
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './ManageRejectedBooks.css';
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { fetchRejectedBooks } from "../../api/rejectedBooks/rejectedBooks"; 
+import "./ManageRejectedBooks.css";
 
 const ManageRejectedBooks = () => {
   const navigate = useNavigate();
-  
-  // Sample data - in a real app, this would come from an API
-  const [books, setBooks] = useState([
-    {
-      id: 1,
-      title: 'The Lost Kingdom',
-      authorName: 'David Wilson',
-      authorEmail: 'david.wilson@example.com',
-      rejectionDate: '2023-05-15',
-      pageCount: 280,
-      status: 'active', // 'active' or 'stopped'
-      rejectionReason: 'Inappropriate content',
-      genre: 'Fantasy'
-    },
-    {
-      id: 2,
-      title: 'Cooking Made Simple',
-      authorName: 'Jennifer Martinez',
-      authorEmail: 'jennifer.martinez@example.com',
-      rejectionDate: '2023-06-20',
-      pageCount: 150,
-      status: 'active',
-      rejectionReason: 'Duplicate content',
-      genre: 'Cookbook'
-    },
-    {
-      id: 3,
-      title: 'Advanced Physics',
-      authorName: 'Thomas Anderson',
-      authorEmail: 'thomas.anderson@example.com',
-      rejectionDate: '2023-07-10',
-      pageCount: 420,
-      status: 'stopped',
-      rejectionReason: 'Copyright infringement',
-      genre: 'Education'
-    },
-    {
-      id: 4,
-      title: 'Mystery of the Old Mansion',
-      authorName: 'Lisa Thompson',
-      authorEmail: 'lisa.thompson@example.com',
-      rejectionDate: '2023-08-05',
-      pageCount: 320,
-      status: 'active',
-      rejectionReason: 'Poor quality content',
-      genre: 'Mystery'
-    },
-    {
-      id: 5,
-      title: 'Digital Marketing Strategies',
-      authorName: 'Richard Garcia',
-      authorEmail: 'richard.garcia@example.com',
-      rejectionDate: '2023-09-12',
-      pageCount: 250,
-      status: 'active',
-      rejectionReason: 'Outdated information',
-      genre: 'Business'
-    }
-  ]);
+
+  const [books, setBooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+
+  useEffect(() => {
+    const loadBooks = async () => {
+      try {
+        const data = await fetchRejectedBooks();
+        setBooks(data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load rejected books.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadBooks();
+  }, []);
+
 
   const handleStop = (id) => {
-    setBooks(books.map(book => 
-      book.id === id 
-        ? { ...book, status: book.status === 'active' ? 'stopped' : 'active' } 
-        : book
-    ));
-    
-    // In a real app, this would make an API call to update the status
+    setBooks((prev) =>
+      prev.map((b) =>
+        b.id === id
+          ? { ...b, status: b.status === "active" ? "stopped" : "active" }
+          : b
+      )
+    );
     console.log(`Toggled status for book ${id}`);
   };
 
   const handleRemove = (id) => {
-    if (window.confirm('Are you sure you want to remove this book? This action cannot be undone.')) {
-      setBooks(books.filter(book => book.id !== id));
-      
-      // In a real app, this would make an API call to remove the book
+    if (
+      window.confirm(
+        "Are you sure you want to remove this book? This action cannot be undone."
+      )
+    ) {
+      setBooks((prev) => prev.filter((b) => b.id !== id));
       console.log(`Removed book ${id}`);
     }
   };
 
   const handleBack = () => {
-    navigate('/admin-dashboard');
+    navigate("/admin-dashboard");
   };
+
+
+  if (loading) {
+    return (
+      <div className="manage-books-page">
+        <div className="loading-spinner">Loading rejected books…</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="manage-books-page">
+        <div className="error-message">{error}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="manage-books-page">
@@ -95,10 +77,10 @@ const ManageRejectedBooks = () => {
         <div className="page-header">
           <h1 className="page-title">Manage Rejected Books</h1>
           <button className="back-btn" onClick={handleBack}>
-            &larr; Back to Dashboard
+            Back to Dashboard
           </button>
         </div>
-        
+
         {books.length === 0 ? (
           <div className="no-books">
             <p>No rejected books found.</p>
@@ -120,7 +102,10 @@ const ManageRejectedBooks = () => {
               </thead>
               <tbody>
                 {books.map((book) => (
-                  <tr key={book.id} className={book.status === 'stopped' ? 'stopped' : ''}>
+                  <tr
+                    key={book.id}
+                    className={book.status === "stopped" ? "stopped" : ""}
+                  >
                     <td className="book-title">{book.title}</td>
                     <td>
                       <div className="author-info">
@@ -138,13 +123,15 @@ const ManageRejectedBooks = () => {
                       </span>
                     </td>
                     <td className="actions-cell">
-                      <button 
-                        className={`action-btn ${book.status === 'active' ? 'stop-btn' : 'activate-btn'}`}
+                      <button
+                        className={`action-btn ${
+                          book.status === "active" ? "stop-btn" : "activate-btn"
+                        }`}
                         onClick={() => handleStop(book.id)}
                       >
-                        {book.status === 'active' ? 'Stop' : 'Activate'}
+                        {book.status === "active" ? "Stop" : "Activate"}
                       </button>
-                      <button 
+                      <button
                         className="action-btn remove-btn"
                         onClick={() => handleRemove(book.id)}
                       >

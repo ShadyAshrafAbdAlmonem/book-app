@@ -4,16 +4,15 @@ import './visa-payment-page.css';
 
 export default function VisaPaymentPage() {
   const location = useLocation();
-  const navigate = useNavigate(); // For navigation after form submission
-  const { book } = location.state; // Get book details
+  const navigate = useNavigate(); 
+  const { book } = location.state; 
 
   const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [cvv, setCvv] = useState("");
   const [isFormValid, setIsFormValid] = useState(false);
-  const [showDialog, setShowDialog] = useState(false); // State for dialog
+  const [showDialog, setShowDialog] = useState(false);
 
-  // Check form validity on every input change
   const checkFormValidity = () => {
     if (cardNumber && expiryDate && cvv) {
       setIsFormValid(true);
@@ -22,18 +21,16 @@ export default function VisaPaymentPage() {
     }
   };
 
-  // Handle submit and show dialog
   const handleSubmit = () => {
     console.log(`Paying for ${book.name} using Visa card: ${cardNumber}`);
     console.log("Expiry Date:", expiryDate);
     console.log("CVV:", cvv);
-    setShowDialog(true); // Show dialog message
+    setShowDialog(true); 
   };
 
-  // Navigate to the home page after closing the dialog
   const handleDialogClose = () => {
     setShowDialog(false);
-    navigate("/home"); // Redirect to home page
+    navigate("/home"); 
   };
 
   return (
@@ -90,14 +87,13 @@ export default function VisaPaymentPage() {
           <button
             className="submit-btn"
             onClick={handleSubmit}
-            disabled={!isFormValid} // Disable button if form is invalid
+            disabled={!isFormValid} 
           >
             Submit Payment
           </button>
         </div>
       </div>
 
-      {/* Dialog */}
       {showDialog && (
         <div className="dialog">
           <div className="dialog-content">

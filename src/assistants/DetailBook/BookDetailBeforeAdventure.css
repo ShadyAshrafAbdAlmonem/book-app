@@ -1,4 +1,3 @@
-/* assistants/BookDetailBeforeAdventure/BookDetailBeforeAdventure.css */
 .book-detail-page {
   padding: 20px;
   font-family: 'Arial', sans-serif;
@@ -160,7 +159,6 @@
   padding: 20px;
 }
 
-/* Media query for responsive design */
 @media (max-width: 768px) {
   .book-header {
     flex-direction: column;

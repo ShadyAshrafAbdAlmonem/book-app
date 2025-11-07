@@ -4,16 +4,15 @@ import './mastercard-payment-page.css';
 
 export default function MasterCardPaymentComponent() {
   const location = useLocation();
-  const navigate = useNavigate(); // For navigation after submission
-  const { book } = location.state; // Get book details
+  const navigate = useNavigate(); 
+  const { book } = location.state; 
 
   const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [cvv, setCvv] = useState("");
-  const [isFormValid, setIsFormValid] = useState(false); // Form validation
-  const [showDialog, setShowDialog] = useState(false); // Dialog state
+  const [isFormValid, setIsFormValid] = useState(false); 
+  const [showDialog, setShowDialog] = useState(false); 
 
-  // Validate form fields
   const checkFormValidity = () => {
     if (cardNumber && expiryDate && cvv) {
       setIsFormValid(true);
@@ -22,18 +21,16 @@ export default function MasterCardPaymentComponent() {
     }
   };
 
-  // Handle form submission
   const handleSubmit = () => {
     console.log(`Paying for ${book.name} using MasterCard: ${cardNumber}`);
     console.log("Expiry Date:", expiryDate);
     console.log("CVV:", cvv);
-    setShowDialog(true); // Show dialog on submit
+    setShowDialog(true); 
   };
 
-  // Close dialog and navigate to home
   const handleDialogClose = () => {
     setShowDialog(false);
-    navigate("/home"); // Redirect to home page
+    navigate("/home"); 
   };
 
   return (
@@ -90,14 +87,13 @@ export default function MasterCardPaymentComponent() {
           <button
             className="submit-btn"
             onClick={handleSubmit}
-            disabled={!isFormValid} // Disable if form is invalid
+            disabled={!isFormValid} 
           >
             Submit Payment
           </button>
         </div>
       </div>
 
-      {/* Dialog */}
       {showDialog && (
         <div className="dialog">
           <div className="dialog-content">

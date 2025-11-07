@@ -6,7 +6,6 @@ body {
   .login-container {
     background-color: white; 
     width: 300px; 
-    /* Adjusted height to accommodate the new link */
     min-height: 300px;
     padding: 20px;
     border-radius: 10px; 

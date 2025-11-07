@@ -1,4 +1,3 @@
-// admin/CreateAccount.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './CreateAccount.css';
@@ -11,7 +10,7 @@ const CreateAccount = () => {
     email: '',
     password: '',
     confirmPassword: '',
-    accountType: 'user', // Default to user
+    accountType: 'user', 
     firstName: '',
     lastName: '',
     phoneNumber: ''
