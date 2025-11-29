@@ -1,18 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
-import axios from "axios";
+import { useRegister } from "../hooks/useRegister";
 import "./firstComponentStyle.css";
 
 export default function FirstComponent() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionError, setSubmissionError] = useState("");
   const [selectedPlatform, setSelectedPlatform] = useState("facebook");
 
-  const [formData, setFormData] = useState(null);
+  const { register: registerUser, isSubmitting, submissionError } = useRegister();
 
   const {
     register,
@@ -45,46 +43,11 @@ export default function FirstComponent() {
   });
 
   const password = watch("password");
+
   const complexPasswordRegex =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/;
   const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
   const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
-
-  useEffect(() => {
-    const sendRegistration = async () => {
-      if (!formData) return;
-
-      setIsSubmitting(true);
-      setSubmissionError("");
-
-      try {
-        const { confirmPassword, ...apiData } = formData;
-
-        const response = await axios.post(
-          "https://your-api-endpoint.com/register",
-          apiData,
-          { headers: { "Content-Type": "application/json" } }
-        );
-
-        console.log("✅ Server Response:", response.data);
-
-        alert("Registration successful!");
-        navigate("/login");
-      } catch (error) {
-        console.error("❌ Submission error:", error);
-        setSubmissionError(error.response?.data?.message || error.message);
-        alert("Registration failed. Please try again.");
-      } finally {
-        setIsSubmitting(false);
-      }
-    };
-
-    sendRegistration();
-  }, [formData, navigate]);
-
-  const onSubmit = (data) => {
-    setFormData(data);
-  };
 
   const handleBlur = async (fieldName) => {
     await trigger(fieldName);
@@ -97,9 +60,7 @@ export default function FirstComponent() {
   const groupFieldsByPlatform = () => {
     const grouped = {};
     fields.forEach((field) => {
-      if (!grouped[field.platform]) {
-        grouped[field.platform] = [];
-      }
+      if (!grouped[field.platform]) grouped[field.platform] = [];
       grouped[field.platform].push(field);
     });
     return grouped;
@@ -109,7 +70,7 @@ export default function FirstComponent() {
 
   const platformConfig = {
     facebook: { name: "Facebook:", color: "#1877f2" },
-    twitter: { name: "Twitter:", color: "#1DA1F2" },
+    twitter: { name: "Twitter:", color: "#1DA1DA1F2" },
     gmail: { name: "Gmail:", color: "#EA4335" },
     youtube: { name: "YouTube:", color: "#FF0000" },
     linkedin: { name: "LinkedIn:", color: "#0077B5" },
@@ -117,13 +78,26 @@ export default function FirstComponent() {
     instagram: { name: "Instagram:", color: "#C13584" },
   };
 
+  const onSubmit = async (data) => {
+    const result = await registerUser(data);
+
+    if (result.success) {
+      alert("Registration successful!");
+      navigate("/login");
+    } else {
+      alert("Registration failed. Please check the errors.");
+    }
+  };
+
   return (
     <div className="page-wrapper">
       <div className="form-container">
         <h1>Create Account</h1>
+
         {submissionError && (
           <div className="submission-error">{submissionError}</div>
         )}
+
         <form onSubmit={handleSubmit(onSubmit)}>
           <div className="form-group">
             <input
@@ -140,9 +114,7 @@ export default function FirstComponent() {
               onBlur={() => handleBlur("name")}
             />
             <label htmlFor="name">Full Name</label>
-            {errors.name && (
-              <p className="error-message">{errors.name.message}</p>
-            )}
+            {errors.name && <p className="error-message">{errors.name.message}</p>}
           </div>
 
           <div className="form-group">
@@ -152,17 +124,12 @@ export default function FirstComponent() {
               placeholder=" "
               {...register("email", {
                 required: "Email is required",
-                pattern: {
-                  value: emailRegex,
-                  message: "Please enter a valid email address",
-                },
+                pattern: { value: emailRegex, message: "Invalid email address" },
               })}
               onBlur={() => handleBlur("email")}
             />
             <label htmlFor="email">Email Address</label>
-            {errors.email && (
-              <p className="error-message">{errors.email.message}</p>
-            )}
+            {errors.email && <p className="error-message">{errors.email.message}</p>}
           </div>
 
           <div className="form-group input-container">
@@ -172,14 +139,10 @@ export default function FirstComponent() {
               placeholder=" "
               {...register("password", {
                 required: "Password is required",
+                minLength: { value: 8, message: "At least 8 characters" },
                 pattern: {
                   value: complexPasswordRegex,
-                  message:
-                    "Password must contain uppercase, lowercase, number, and special character",
-                },
-                minLength: {
-                  value: 8,
-                  message: "Password must be at least 8 characters long",
+                  message: "Must contain uppercase, lowercase, number & special char",
                 },
               })}
               onBlur={() => handleBlur("password")}
@@ -191,9 +154,7 @@ export default function FirstComponent() {
             >
               {showPassword ? "Hide" : "Show"}
             </span>
-            {errors.password && (
-              <p className="error-message">{errors.password.message}</p>
-            )}
+            {errors.password && <p className="error-message">{errors.password.message}</p>}
           </div>
 
           <div className="form-group input-container">
@@ -203,8 +164,7 @@ export default function FirstComponent() {
               placeholder=" "
               {...register("confirmPassword", {
                 required: "Please confirm your password",
-                validate: (value) =>
-                  value === password || "Passwords do not match",
+                validate: (val) => val === password || "Passwords do not match",
               })}
               onBlur={() => handleBlur("confirmPassword")}
             />
@@ -227,30 +187,22 @@ export default function FirstComponent() {
               placeholder=" "
               {...register("phone", {
                 required: "Phone number is required",
-                pattern: {
-                  value: phoneRegex,
-                  message: "Please enter a valid phone number",
-                },
+                pattern: { value: phoneRegex, message: "Invalid phone number" },
               })}
               onBlur={() => handleBlur("phone")}
             />
             <label htmlFor="phone">Phone Number</label>
-            {errors.phone && (
-              <p className="error-message">{errors.phone.message}</p>
-            )}
+            {errors.phone && <p className="error-message">{errors.phone.message}</p>}
           </div>
 
           <div className="form-group">
             <input
               type="date"
               id="dateOfBirth"
-              placeholder=" "
               {...register("dateOfBirth", {
                 required: "Date of birth is required",
                 validate: (value) => {
-                  const today = new Date();
-                  const birthDate = new Date(value);
-                  const age = today.getFullYear() - birthDate.getFullYear();
+                  const age = new Date().getFullYear() - new Date(value).getFullYear();
                   return age >= 13 || "You must be at least 13 years old";
                 },
               })}
@@ -264,6 +216,7 @@ export default function FirstComponent() {
 
           <div className="social-media-section">
             <h3>Social Media Accounts</h3>
+
             <div className="platform-selector">
               <select
                 value={selectedPlatform}
@@ -275,10 +228,7 @@ export default function FirstComponent() {
                   </option>
                 ))}
               </select>
-              <button
-                type="button"
-                onClick={() => addPlatformInput(selectedPlatform)}
-              >
+              <button type="button" onClick={() => addPlatformInput(selectedPlatform)}>
                 Add
               </button>
             </div>
@@ -286,35 +236,29 @@ export default function FirstComponent() {
             {Object.entries(groupedFields).map(([platform, platformFields]) => {
               const config = platformConfig[platform];
               if (!config) return null;
+
               return (
                 <div key={platform} className="platform-group">
-                  <div
-                    className="platform-header"
-                    style={{ backgroundColor: config.color }}
-                  >
+                  <div className="platform-header" style={{ backgroundColor: config.color }}>
                     {config.name}
                   </div>
+
                   {platformFields.map((field) => {
-                    const originalIndex = fields.findIndex(
-                      (f) => f.id === field.id
-                    );
+                    const idx = fields.findIndex((f) => f.id === field.id);
+
                     return (
                       <div key={field.id} className="social-media-input">
                         <div className="input-with-buttons">
                           <input
                             type="email"
-                            placeholder={`Enter your ${platform} email`}
-                            {...register(`socialMedia.${originalIndex}.email`, {
-                              required: `${config.name} email is required`,
-                              pattern: {
-                                value: emailRegex,
-                                message: "Invalid email",
-                              },
+                            placeholder={`Your ${platform} email`}
+                            {...register(`socialMedia.${idx}.email`, {
+                              required: `${config.name} email required`,
+                              pattern: { value: emailRegex, message: "Invalid email" },
                             })}
-                            onBlur={() =>
-                              handleBlur(`socialMedia.${originalIndex}.email`)
-                            }
+                            onBlur={() => handleBlur(`socialMedia.${idx}.email`)}
                           />
+
                           <div className="button-group">
                             <button
                               type="button"
@@ -327,16 +271,17 @@ export default function FirstComponent() {
                               <button
                                 type="button"
                                 className="remove-button"
-                                onClick={() => remove(originalIndex)}
+                                onClick={() => remove(idx)}
                               >
                                 −
                               </button>
                             )}
                           </div>
                         </div>
-                        {errors.socialMedia?.[originalIndex]?.email && (
+
+                        {errors.socialMedia?.[idx]?.email && (
                           <p className="error-message">
-                            {errors.socialMedia[originalIndex].email.message}
+                            {errors.socialMedia[idx].email.message}
                           </p>
                         )}
                       </div>
@@ -347,7 +292,11 @@ export default function FirstComponent() {
             })}
           </div>
 
-          <button type="submit" className="submit-btn" disabled={isSubmitting}>
+          <button
+            type="submit"
+            className="submit-btn"
+            disabled={isSubmitting}
+          >
             {isSubmitting ? "Creating Account..." : "Create Account"}
           </button>
         </form>

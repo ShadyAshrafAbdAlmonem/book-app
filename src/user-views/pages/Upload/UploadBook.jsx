@@ -2,30 +2,11 @@ import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
+import { uploadBookSchema } from  '../Upload/validation/uploadBookValidation'
+import { useFileHandlers  } from  '../Upload/hooks/useFileHandlers'
 import './uploadBookStyle.css';
 
-const schema = yup.object({
-  bookName: yup.string().required('Book name is required'),
-  bookType: yup.string().required('Book type is required'),
 
-  authorEmail: yup
-    .string()
-    .required('Email is required')
-    .email('Email is invalid'),
-
-  phoneNumber: yup
-    .string()
-    .required('Phone number is required')
-    .test(
-      'min-digits',
-      'Phone number must contain at least 10 digits',
-      (val) => /^\d{10,}$/.test((val || '').replace(/\D/g, ''))
-    ),
-
-  coverImage: yup.mixed().required('Cover image is required'),
-  bookFile: yup.mixed().required('Book file is required'),
-});
 
 const bookTypes = [
   { id: 'fiction', name: 'Fiction' },
@@ -46,69 +27,26 @@ const UploadBook = () => {
   const coverRef = useRef(null);
   const fileRef = useRef(null);
   const [showDialog, setShowDialog] = useState(false);
-  const [coverPreview, setCoverPreview] = useState(null);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isValid },
-    setValue,
-    setError,
-    clearErrors,
-    watch,
-  } = useForm({
-    resolver: yupResolver(schema),
-    mode: 'onTouched',
-    defaultValues: {
-      bookName: '',
-      bookType: '',
-      authorEmail: '',
-      phoneNumber: '',
-      coverImage: null,
-      bookFile: null,
-    },
-  });
+const {
+  register,
+  handleSubmit,
+  formState: { errors, isValid },
+  watch,
+} = useForm({
+  resolver: yupResolver(uploadBookSchema), 
+  mode: 'onTouched',
+  defaultValues: {
+    bookName: '',
+    bookType: '',
+    authorEmail: '',
+    phoneNumber: '',
+    coverImage: null,
+    bookFile: null,
+  },
+});
 
-  const handleCoverChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('image/')) {
-      setError('coverImage', { message: 'Please select an image file' });
-      return;
-    }
-
-    clearErrors('coverImage');
-    setValue('coverImage', file, { shouldValidate: true });
-    setCoverPreview(URL.createObjectURL(file));
-  };
-
-  const handleBookFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const allowed =
-      file.type === 'application/pdf' ||
-      file.type ===
-        'application/msword' ||
-      file.type ===
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-
-    if (!allowed) {
-      setError('bookFile', {
-        message: 'Please select a PDF or Word file',
-      });
-      return;
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      setError('bookFile', { message: 'File size exceeds 10 MB' });
-      return;
-    }
-
-    clearErrors('bookFile');
-    setValue('bookFile', file, { shouldValidate: true });
-  };
+  const { handleCoverChange, handleBookFileChange, coverPreview } = useFileHandlers();
 
   const onSubmit = (data) => {
     console.log('Book uploaded →', data);
