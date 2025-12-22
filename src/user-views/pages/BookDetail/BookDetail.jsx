@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import "./BookDetail.css";
-import { formatNumber, formatDate } from "../../utils/formatNumber";
+import { formatNumber, formatDate } from "../../../utils/formatNumber";
 
-import { mockBookData } from "../../constants/mockBookDetails";
+import { mockBookData } from "../../../constants/mockBookDetails";
 
 const BookDetail = () => {
   const { bookId } = useParams();

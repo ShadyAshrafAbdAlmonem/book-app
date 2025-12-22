@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { formatNumber, formatDate } from "../../utils/formatNumber";
+import { formatNumber, formatDate } from "../../../utils/formatNumber";
 
 import './AuthorWorksStyle.css';
 

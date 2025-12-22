@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./BrowseAuthors.css";
 
-import { mockAuthors } from "../../constants/mockAuthors";
+import { mockAuthors } from "../../../constants/mockAuthors";
 
 const BrowseAuthors = () => {
   const [authors, setAuthors] = useState([]);

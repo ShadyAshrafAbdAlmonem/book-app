@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatNumber, formatDate } from "../../utils/formatNumber";
+import { formatNumber, formatDate } from "../../../utils/formatNumber";
 import "./UserProfile.css";
 
-import { mockUserProfile } from "../../constants/mockUserProfile";
+import { mockUserProfile } from "../../../constants/mockUserProfile";
 
 const UserProfile = () => {
   const navigate = useNavigate();

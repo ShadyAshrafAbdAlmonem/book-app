@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import RejectReasonDialog from "../../../components/RejectReasonDialog/RejectReasonDialog";
+import RejectReasonDialog from "../../components/RejectReasonDialog/RejectReasonDialog";
 import { fetchAuthorRequests } from "../../../api/authorRequests/authorRequests"; 
 import "./Requests.css";
 

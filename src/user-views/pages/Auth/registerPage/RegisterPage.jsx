@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, useFieldArray } from "react-hook-form";
-import { useRegister } from "../hooks/useRegister";
+import { useRegister } from "../registerPage/hooks/useRegister";
 import "./firstComponentStyle.css";
 
 export default function FirstComponent() {

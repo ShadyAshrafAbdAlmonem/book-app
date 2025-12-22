@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./MyBooks.css";
 
-import { mockMyBooks } from "../../constants/mockMyBooks";
+import { mockMyBooks } from "../../../constants/mockMyBooks";
 
 const MyBooks = () => {
   const [selectedBook, setSelectedBook] = useState(null);
