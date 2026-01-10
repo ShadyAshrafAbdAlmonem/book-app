@@ -9,6 +9,7 @@ export default function FirstComponent() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState("facebook");
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
   const { register: registerUser, isSubmitting, submissionError } = useRegister();
 
@@ -69,8 +70,8 @@ export default function FirstComponent() {
   const groupedFields = groupFieldsByPlatform();
 
   const platformConfig = {
-    facebook: { name: "Facebook:", color: "#1877f2" },
-    twitter: { name: "Twitter:", color: "#1DA1DA1F2" },
+    facebook: { name: "Facebook:", color: "#002b64ff" },
+    twitter: { name: "Twitter:", color: "#006effff" },
     gmail: { name: "Gmail:", color: "#EA4335" },
     youtube: { name: "YouTube:", color: "#FF0000" },
     linkedin: { name: "LinkedIn:", color: "#0077B5" },
@@ -82,10 +83,11 @@ export default function FirstComponent() {
     const result = await registerUser(data);
 
     if (result.success) {
-      alert("Registration successful!");
-      navigate("/login");
-    } else {
-      alert("Registration failed. Please check the errors.");
+      setShowSuccessMessage(true);
+      // Navigate to login after 3 seconds
+      setTimeout(() => {
+        navigate("/login");
+      }, 3000);
     }
   };
 
@@ -93,6 +95,16 @@ export default function FirstComponent() {
     <div className="page-wrapper">
       <div className="form-container">
         <h1>Create Account</h1>
+
+        {showSuccessMessage && (
+          <div className="success-message">
+            <svg className="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            </svg>
+            <p>Account created successfully!</p>
+            <p className="redirect-text">Redirecting to login page...</p>
+          </div>
+        )}
 
         {submissionError && (
           <div className="submission-error">{submissionError}</div>

@@ -12,12 +12,20 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const stored = localStorage.getItem("authUser");
     if (stored) {
-      setUser(JSON.parse(stored));
+      const parsed = JSON.parse(stored);
+      if (parsed.user) {
+        setUser({ ...parsed.user, token: parsed.token });
+      } else {
+        setUser(parsed);
+      }
     }
   }, []);
 
   const login = (userData) => {
-    const enriched = { ...userData, token: userData.token || "fake-jwt" };
+    const enriched = {
+      ...userData.user || userData,
+      token: userData.token || "fake-jwt"
+    };
     setUser(enriched);
     localStorage.setItem("authToken", enriched.token);
     localStorage.setItem("authUser", JSON.stringify(enriched));

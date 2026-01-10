@@ -9,7 +9,10 @@ export const RequireAuth = ({ children, allowedRoles }) => {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
+  const userRole = user.user?.role || user.role;
+
+  if (allowedRoles && !allowedRoles.includes(userRole)) {
+    console.log("Access denied. User role:", userRole, "Allowed roles:", allowedRoles);
     return <Navigate to="/home" replace />;
   }
 
