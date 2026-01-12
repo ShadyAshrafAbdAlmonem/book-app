@@ -10,6 +10,22 @@ html, body {
 }
 
 
+.app-container {
+  min-height: 100vh;           /* ← very important */
+  display: flex;
+  flex-direction: column;      /* stack vertically */
+}
+
+.content-wrap {
+  flex: 1 0 auto;              /* ← this grows and pushes footer down */
+  /* Optional: add some breathing room */
+  padding: 1.5rem 1rem;
+}
+
+/* Optional – make sure pages themselves can grow if needed */
+main, .page-content {          /* or whatever wrapper your pages use */
+  min-height: 100%;            /* helps on pages with very little content */
+}
 
 
 @media (prefers-reduced-motion: no-preference) {

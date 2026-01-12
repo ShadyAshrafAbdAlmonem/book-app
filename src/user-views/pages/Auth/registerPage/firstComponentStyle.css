@@ -60,12 +60,10 @@ h1 {
   z-index: 5; 
 }
 
-
-
 .form-group input {
   width: 100%;
   height: 48px; 
-  padding: 20px 45px 8px 16px; 
+  padding: 20px 20px 8px 16px; 
   border: 2px solid #e2e8f0;
   border-radius: 10px;
   font-size: 1rem;
@@ -127,108 +125,6 @@ input[type="password"]::-webkit-reveal {
 
 .toggle-password:hover {
   color: #4a5568;
-}
-
-.social-media-section {
-  margin-top: 1.8rem;
-}
-
-.social-media-section h3 {
-  margin-bottom: 1rem;
-  color: #4a5568;
-  font-weight: 500;
-}
-
-.platform-selector {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 1rem;
-}
-
-.platform-selector select {
-  flex: 1;
-  padding: 10px 12px;
-  border: 2px solid #e2e8f0;
-  border-radius: 8px;
-  font-size: 0.95rem;
-}
-
-.platform-selector button {
-  background: #667eea;
-  color: white;
-  border: none;
-  padding: 0 16px;
-  border-radius: 8px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.platform-selector button:hover {
-  background: #5a67d8;
-}
-
-.platform-group {
-  margin-bottom: 1rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.platform-header {
-  padding: 10px 14px;
-  font-weight: 600;
-  color: white;
-  font-size: 0.95rem;
-}
-
-.social-media-input {
-  padding: 10px 14px;
-  background: #f8fafc;
-}
-
-.input-with-buttons {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.input-with-buttons input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #cbd5e0;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.button-group {
-  display: flex;
-  gap: 6px;
-}
-
-.add-button, .remove-button {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.add-button {
-  background: #48bb78;
-  color: white;
-}
-
-.remove-button {
-  background: #f56565;
-  color: white;
-}
-
-.add-button:hover, .remove-button:hover {
-  transform: scale(1.1);
 }
 
 .submit-btn {
@@ -294,19 +190,5 @@ input[type="password"]::-webkit-reveal {
     font-size: 1.5rem;
   }
 
-  .input-with-buttons {
-    flex-direction: column;
-  }
 
-  .button-group {
-    justify-content: center;
-  }
-
-  .platform-selector {
-    flex-direction: column;
-  }
-
-  .platform-selector button {
-    width: 100%;
-  }
 }

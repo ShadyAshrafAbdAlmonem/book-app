@@ -75,6 +75,8 @@ const ManageAuthors = React.lazy(() =>
   import("./admin/pages/ManageAuthors/ManageAuthors")
 );
 
+const NotFound = React.lazy(() => import("./user-views/pages/NotFound/NotFound"));
+
 const LoadingSpinner = () => (
   <div className="loading-container">
     <div className="loading-spinner"></div>
@@ -192,6 +194,11 @@ const routeConfig = [
     path: "/admin-manage-rejected-books",
     component: ManageRejectedBooks,
     roles: ["admin"],
+  },
+  {
+    path: "*",
+    component: NotFound,
+    role: ["user", "assistant", "admin"]
   },
   { path: "/admin-manage-users", component: ManageUsers, roles: ["admin"] },
   { path: "/admin-manage-authors", component: ManageAuthors, roles: ["admin"] },

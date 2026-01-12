@@ -1,120 +1,134 @@
 .payment-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #f4f6f8;
-  }
-  
-  .payment-card {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-    animation: fadeIn 1s ease-in-out;
-  }
-  
-  .payment-title {
-    font-size: 24px;
-    color: #333;
-    margin-bottom: 10px;
-    font-weight: bold;
-  }
-  
-  .payment-price {
-    font-size: 18px;
-    color: #555;
-    margin-bottom: 30px;
-  }
-  
-  .payment-form h3 {
-    margin-bottom: 20px;
-    color: #333;
-  }
-  
-  label {
-    display: block;
-    margin-bottom: 15px;
-    font-size: 16px;
-    text-align: left;
-  }
-  
-  input.input-field {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin-top: 5px;
-    font-size: 16px;
-    transition: border 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  input.input-field:focus {
-    border: 1px solid #1a73e8;
-    box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
-    outline: none;
-  }
-  
-  .submit-btn {
-    background-color: #1a73e8;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 5px;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    margin-top: 20px;
-  }
-  
-  .submit-btn:hover {
-    background-color: #0f5dbd;
-    transform: translateY(-3px);
-  }
-  
-  .submit-btn:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-  }
-  
-  .dialog {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
-  }
-  
-  .dialog-content {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .close-btn {
-    background-color: #1a73e8;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 20px;
-  }
-  
-  .close-btn:hover {
-    background-color: #0f5dbd;
-  }
-  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f4f6f8;
+}
+
+.payment-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.payment-title {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.payment-price {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.payment-form {
+  max-width: 420px; /* ← constrain form width for better proportions */
+  margin: 0 auto; /* center the whole form */
+}
+
+.payment-form h3 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+label {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px; /* symmetric padding – important! */
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box; /* ← very important – prevents padding from increasing width */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input.input-field {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-top: 5px;
+  font-size: 16px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input.input-field:focus {
+  border: 1px solid #1a73e8;
+  box-shadow: 0 0 5px rgba(26, 115, 232, 0.5);
+  outline: none;
+}
+
+.submit-btn {
+  background-color: #1a73e8;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 5px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 20px;
+}
+
+.submit-btn:hover {
+  background-color: #0f5dbd;
+  transform: translateY(-3px);
+}
+
+.submit-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.dialog-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.close-btn {
+  background-color: #1a73e8;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.close-btn:hover {
+  background-color: #0f5dbd;
+}
