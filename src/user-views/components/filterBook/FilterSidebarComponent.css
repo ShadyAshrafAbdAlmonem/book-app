@@ -28,10 +28,6 @@
   border-radius: 4px;
 }
 
-.checkbox-container:hover {
-  background-color: #f5f7fa;
-}
-
 .checkbox-container input[type="checkbox"] {
   appearance: none;
   background-color: #f0f0f0;
@@ -59,11 +55,6 @@
   font-size: 16px;
   color: white;
   animation: checkmark 0.3s ease;
-}
-
-.checkbox-container input[type="checkbox"]:hover {
-  background-color: #e1f0fa;
-  border-color: #3498db;
 }
 
 .checkbox-container label {
