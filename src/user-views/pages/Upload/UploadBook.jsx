@@ -160,7 +160,6 @@ const UploadBook = () => {
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
     register,
-    watch,
   } = methods;
 
   const onSubmit = async (data) => {
