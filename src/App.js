@@ -270,7 +270,7 @@ function Layout() {
       </div>
       {shouldShowNavbarFooter && <Footer />}
       <Toaster position="top-center" />
-      {process.env.REACT_APP_SHOW_DEMO_ACCOUNTS === "true" && <DevSeedAccounts />}
+      <DevSeedAccounts />
     </div>
   );
 }
