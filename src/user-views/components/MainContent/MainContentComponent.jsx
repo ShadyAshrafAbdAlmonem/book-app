@@ -41,10 +41,7 @@ const MainContentComponent = ({
     onReportBook(book);
   };
 
-  const handleViewSavedBooks = () => {
-    if (!requireLogin("view saved books")) return;
-    onViewSavedBooks();
-  };
+
 
   return (
     <div className="main-content-area">
@@ -108,11 +105,6 @@ const MainContentComponent = ({
         )}
       </div>
 
-      <div className="view-saved-books-container">
-        <button className="view-saved-books-btn" onClick={handleViewSavedBooks}>
-          View Saved Books
-        </button>
-      </div>
     </div>
   );
 };

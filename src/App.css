@@ -9,20 +9,26 @@ html, body {
   font-family: 'Arial', sans-serif;
 }
 
+#root {                   
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
 .app-container {
   min-height: 100vh;          
   display: flex;
-  flex-direction: column;    
+  flex-direction: column;
+  flex: 1;  
 }
+
 
 .content-wrap {
-  flex: 1 0 auto;              
-  padding: 1.5rem 1rem;
+  height: 100vh;
 }
 
-main, .page-content {          
-  min-height: 100%;            
+main {         
+  flex: 1 0 auto;            
 }
 
 
