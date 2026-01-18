@@ -27,7 +27,6 @@ const CreateAccount = () => {
       [name]: value
     });
     
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors({
         ...errors,
@@ -81,13 +80,11 @@ const CreateAccount = () => {
     if (validateForm()) {
       setIsSubmitting(true);
       
-      // In a real app, this would be an API call
       setTimeout(() => {
         console.log('Form submitted:', formData);
         setIsSubmitting(false);
         setSubmitSuccess(true);
         
-        // Reset form after successful submission
         setTimeout(() => {
           setFormData({
             username: '',

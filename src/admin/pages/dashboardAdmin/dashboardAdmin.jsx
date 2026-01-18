@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { fetchAdminDashboardStats } from "../../../api/adminDashboardStats/adminDashboardStats"; // Import API
+import { fetchAdminDashboardStats } from "../../../api/adminDashboardStats/adminDashboardStats";
 import "./dashboardAdmin.css";
 
 const DashboardAdmin = () => {

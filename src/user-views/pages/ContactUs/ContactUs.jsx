@@ -15,7 +15,7 @@ const ContactUs = () => {
     reset,
     formState: { errors, isDirty, isValid },
   } = useForm({
-    mode: 'onChange', // validate while typing
+    mode: 'onChange',
     defaultValues: {
       name: '',
       email: '',
@@ -24,7 +24,6 @@ const ContactUs = () => {
     },
   });
 
-  // ---- Validation rules directly on register ----
   const nameRegister = register('name', {
     required: 'Name is required',
   });
@@ -45,17 +44,15 @@ const ContactUs = () => {
     required: 'Message is required',
   });
 
-  // ---- Submit handler ----
   const onSubmit = async (data) => {
     setIsSubmitting(true);
 
-    // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     console.log('Form submitted:', data);
     setIsSubmitting(false);
     setIsSubmitted(true);
-    reset(); // clear the form
+    reset(); 
   };
 
   const handleBack = () => navigate(-1);
@@ -77,10 +74,8 @@ const ContactUs = () => {
         </div>
 
         <div className="contact-content">
-          {/* ---------- Contact info (unchanged) ---------- */}
           <div className="contact-info">
             <div className="contact-info-item">
-              <div className="contact-icon">Location</div>
               <div className="contact-details">
                 <h3>Our Address</h3>
                 <p>123 Book Street</p>
@@ -90,7 +85,6 @@ const ContactUs = () => {
             </div>
 
             <div className="contact-info-item">
-              <div className="contact-icon">Phone</div>
               <div className="contact-details">
                 <h3>Contact Info</h3>
                 <p>Phone: (123) 456-7890</p>
@@ -99,7 +93,6 @@ const ContactUs = () => {
             </div>
 
             <div className="contact-info-item">
-              <div className="contact-icon">Clock</div>
               <div className="contact-details">
                 <h3>Business Hours</h3>
                 <p>Monday - Friday: 9am - 5pm</p>
@@ -109,7 +102,6 @@ const ContactUs = () => {
             </div>
           </div>
 
-          {/* ---------- Form ---------- */}
           <div className="contact-form-container">
             {isSubmitted ? (
               <div className="success-message">
@@ -125,7 +117,6 @@ const ContactUs = () => {
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit(onSubmit)}>
-                {/* Name */}
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
                   <input
@@ -140,7 +131,6 @@ const ContactUs = () => {
                   )}
                 </div>
 
-                {/* Email */}
                 <div className="form-group">
                   <label htmlFor="email">Email</label>
                   <input
@@ -156,7 +146,6 @@ const ContactUs = () => {
                   )}
                 </div>
 
-                {/* Subject */}
                 <div className="form-group">
                   <label htmlFor="subject">Subject</label>
                   <input
@@ -171,7 +160,6 @@ const ContactUs = () => {
                   )}
                 </div>
 
-                {/* Message */}
                 <div className="form-group">
                   <label htmlFor="message">Message</label>
                   <textarea
@@ -187,7 +175,6 @@ const ContactUs = () => {
                   )}
                 </div>
 
-                {/* Submit */}
                 <button
                   type="submit"
                   className="submit-btn"
@@ -200,7 +187,6 @@ const ContactUs = () => {
           </div>
         </div>
 
-        {/* ---------- Map placeholder (unchanged) ---------- */}
         <div className="map-container">
           <h2>Find Us</h2>
           <div className="map-placeholder">

@@ -309,6 +309,7 @@
   color: #e74c3c;
   background-color: #f8f9fa;
   border-radius: 8px;
+  height: 100vh;
 }
 
 .payment-modal-overlay {

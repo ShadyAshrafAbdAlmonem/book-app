@@ -1,4 +1,3 @@
-// src/user-views/pages/NotFound/NotFoundPage.jsx
 import React from 'react';
 
 const NotFoundPage = () => {

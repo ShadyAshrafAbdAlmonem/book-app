@@ -29,6 +29,10 @@
   margin: 0 auto;
 }
 
+.not-found {
+  height: 100vh;
+}
+
 .book-detail-container {
   background-color: white;
   border-radius: 8px;

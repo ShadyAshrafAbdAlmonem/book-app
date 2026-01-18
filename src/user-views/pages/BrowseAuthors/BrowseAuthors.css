@@ -141,6 +141,7 @@
   color: #777;
   background-color: #f8f9fa;
   border-radius: 8px;
+  height: 100vh;
 }
 
 .loading-spinner {
